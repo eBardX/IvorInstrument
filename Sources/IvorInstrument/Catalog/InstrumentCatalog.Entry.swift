@@ -1,0 +1,122 @@
+// © 2026 John Gary Pusey (see LICENSE.md)
+
+extension InstrumentCatalog {
+
+    // MARK: Public Nested Types
+
+    /// An instrument definition in the built-in catalog.
+    ///
+    /// Each entry is available as a type property, such as ``clarinetInBFlat``, whose name is
+    /// its ``catalogID`` in camel case. An entry is copied into a work with ``instrument()``.
+    public struct Entry {
+
+        // MARK: Public Instance Properties
+
+        /// The ID of this entry, which never changes once the entry ships.
+        public let catalogID: Instrument.CatalogID
+
+        /// The display name.
+        public let name: String
+
+        /// The facts about the instrument.
+        public let profile: Instrument.Profile
+
+        /// The short name shown on score systems after the first.
+        public let shortName: String?
+
+        // MARK: Internal Initializers
+
+        //
+        // Catalog data is written in code, so an invalid value is a programmer error, which the
+        // catalog's tests catch; it traps rather than failing quietly.
+        //
+        internal init(catalogID: String,
+                      name: String,
+                      shortName: String,
+                      family: Instrument.Family,
+                      soundID: String,
+                      program: Int) {
+            // swiftlint:disable force_unwrapping
+            self.catalogID = Instrument.CatalogID(stringValue: catalogID)!
+            self.name = name
+            self.profile = Instrument.Profile(family: family,
+                                              soundID: Instrument.SoundID(stringValue: soundID)!,
+                                              defaultProgram: Instrument.DefaultProgram(program: program)!)
+            self.shortName = shortName
+            // swiftlint:enable force_unwrapping
+        }
+    }
+}
+
+// MARK: -
+
+extension InstrumentCatalog.Entry {
+
+    // MARK: Public Instance Methods
+
+    /// Returns a copy of this entry as an instrument definition, recording this entry and its
+    /// current profile as the copy’s origin.
+    ///
+    /// - Returns:  The copy, which isn’t edited (see ``Instrument/isEdited``).
+    public func instrument() -> Instrument {
+        // swiftlint:disable force_unwrapping
+        Instrument(name: name,
+                   shortName: shortName,
+                   profile: profile,
+                   origin: Instrument.Origin(catalogID: catalogID,
+                                             snapshot: profile))!
+        // swiftlint:enable force_unwrapping
+    }
+
+    // MARK: Internal Type Methods
+
+    internal static func entries(in family: Instrument.Family) -> [Self] {
+        switch family {
+        case .bowedString:
+            bowedStrings
+
+        case .brass:
+            brass
+
+        case .electronic:
+            electronic
+
+        case .keyboard:
+            keyboards
+
+        case .percussion:
+            percussion
+
+        case .pluckedString:
+            pluckedStrings
+
+        case .voice:
+            voices
+
+        case .woodwind:
+            woodwinds
+        }
+    }
+}
+
+// MARK: - Hashable
+
+extension InstrumentCatalog.Entry: Hashable {
+}
+
+// MARK: - Identifiable
+
+extension InstrumentCatalog.Entry: Identifiable {
+
+    // MARK: Public Instance Properties
+
+    /// The identity of this entry: its ``catalogID``.
+    public var id: Instrument.CatalogID {
+        catalogID
+    }
+}
+
+// MARK: - Sendable
+
+extension InstrumentCatalog.Entry: Sendable {
+}
