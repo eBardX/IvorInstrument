@@ -10,7 +10,8 @@ extension InstrumentCatalog.Entry {
                                           shortName: "A. Cl.",
                                           family: .woodwind,
                                           soundID: "wind.reed.clarinet.alto",
-                                          program: 72)
+                                          program: 72,
+                                          transposition: "-M6")
 
     /// Alto Flute (`alto-flute`), sounding as General MIDI program 74 (Flute) by default.
     public static let altoFlute = Self(catalogID: "alto-flute",
@@ -18,7 +19,8 @@ extension InstrumentCatalog.Entry {
                                        shortName: "A. Fl.",
                                        family: .woodwind,
                                        soundID: "wind.flutes.flute.alto",
-                                       program: 74)
+                                       program: 74,
+                                       transposition: "-P4")
 
     /// Alto Recorder (`alto-recorder`), sounding as General MIDI program 75 (Recorder) by default.
     public static let altoRecorder = Self(catalogID: "alto-recorder",
@@ -34,7 +36,8 @@ extension InstrumentCatalog.Entry {
                                            shortName: "A. Sax.",
                                            family: .woodwind,
                                            soundID: "wind.reed.saxophone.alto",
-                                           program: 66)
+                                           program: 66,
+                                           transposition: "-M6")
 
     /// Baritone Saxophone (`baritone-saxophone`), sounding as General MIDI program 68 (Baritone Sax) by default.
     public static let baritoneSaxophone = Self(catalogID: "baritone-saxophone",
@@ -42,7 +45,8 @@ extension InstrumentCatalog.Entry {
                                                shortName: "Bar. Sax.",
                                                family: .woodwind,
                                                soundID: "wind.reed.saxophone.baritone",
-                                               program: 68)
+                                               program: 68,
+                                               transposition: "-M13")
 
     /// Bass Clarinet (`bass-clarinet`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let bassClarinet = Self(catalogID: "bass-clarinet",
@@ -50,7 +54,8 @@ extension InstrumentCatalog.Entry {
                                           shortName: "B. Cl.",
                                           family: .woodwind,
                                           soundID: "wind.reed.clarinet.bass",
-                                          program: 72)
+                                          program: 72,
+                                          transposition: "-M9")
 
     /// Basset Horn (`basset-horn`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let bassetHorn = Self(catalogID: "basset-horn",
@@ -58,7 +63,8 @@ extension InstrumentCatalog.Entry {
                                         shortName: "Bst. Hn.",
                                         family: .woodwind,
                                         soundID: "wind.reed.basset-horn",
-                                        program: 72)
+                                        program: 72,
+                                        transposition: "-P5")
 
     /// Bass Flute (`bass-flute`), sounding as General MIDI program 74 (Flute) by default.
     public static let bassFlute = Self(catalogID: "bass-flute",
@@ -66,7 +72,8 @@ extension InstrumentCatalog.Entry {
                                        shortName: "B. Fl.",
                                        family: .woodwind,
                                        soundID: "wind.flutes.flute.bass",
-                                       program: 74)
+                                       program: 74,
+                                       transposition: "-P8")
 
     /// Bassoon (`bassoon`), sounding as General MIDI program 71 (Bassoon) by default.
     public static let bassoon = Self(catalogID: "bassoon",
@@ -82,7 +89,8 @@ extension InstrumentCatalog.Entry {
                                           shortName: "B. Rec.",
                                           family: .woodwind,
                                           soundID: "wind.flutes.recorder.bass",
-                                          program: 75)
+                                          program: 75,
+                                          transposition: "+P8")
 
     /// Bass Saxophone (`bass-saxophone`), sounding as General MIDI program 68 (Baritone Sax) by default.
     public static let bassSaxophone = Self(catalogID: "bass-saxophone",
@@ -90,7 +98,8 @@ extension InstrumentCatalog.Entry {
                                            shortName: "B. Sax.",
                                            family: .woodwind,
                                            soundID: "wind.reed.saxophone.bass",
-                                           program: 68)
+                                           program: 68,
+                                           transposition: "-M16")
 
     /// Clarinet in A (`clarinet-in-a`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let clarinetInA = Self(catalogID: "clarinet-in-a",
@@ -98,7 +107,8 @@ extension InstrumentCatalog.Entry {
                                          shortName: "Cl.",
                                          family: .woodwind,
                                          soundID: "wind.reed.clarinet.a",
-                                         program: 72)
+                                         program: 72,
+                                         transposition: "-m3")
 
     /// Clarinet in B♭ (`clarinet-in-b-flat`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let clarinetInBFlat = Self(catalogID: "clarinet-in-b-flat",
@@ -106,7 +116,9 @@ extension InstrumentCatalog.Entry {
                                              shortName: "Cl.",
                                              family: .woodwind,
                                              soundID: "wind.reed.clarinet.bflat",
-                                             program: 72)
+                                             program: 72,
+                                             transposition: "-M2",
+                                             isPrimary: true)
 
     /// Clarinet in E♭ (`clarinet-in-e-flat`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let clarinetInEFlat = Self(catalogID: "clarinet-in-e-flat",
@@ -114,7 +126,8 @@ extension InstrumentCatalog.Entry {
                                              shortName: "E♭ Cl.",
                                              family: .woodwind,
                                              soundID: "wind.reed.clarinet.eflat",
-                                             program: 72)
+                                             program: 72,
+                                             transposition: "+m3")
 
     /// Contrabass Clarinet (`contrabass-clarinet`), sounding as General MIDI program 72 (Clarinet) by default.
     public static let contrabassClarinet = Self(catalogID: "contrabass-clarinet",
@@ -122,7 +135,8 @@ extension InstrumentCatalog.Entry {
                                                 shortName: "Cb. Cl.",
                                                 family: .woodwind,
                                                 soundID: "wind.reed.clarinet.contrabass",
-                                                program: 72)
+                                                program: 72,
+                                                transposition: "-M16")
 
     /// Contrabassoon (`contrabassoon`), sounding as General MIDI program 71 (Bassoon) by default.
     public static let contrabassoon = Self(catalogID: "contrabassoon",
@@ -130,7 +144,8 @@ extension InstrumentCatalog.Entry {
                                            shortName: "Cbsn.",
                                            family: .woodwind,
                                            soundID: "wind.reed.contrabassoon",
-                                           program: 71)
+                                           program: 71,
+                                           transposition: "-P8")
 
     /// English Horn (`english-horn`), sounding as General MIDI program 70 (English Horn) by default.
     public static let englishHorn = Self(catalogID: "english-horn",
@@ -138,7 +153,8 @@ extension InstrumentCatalog.Entry {
                                          shortName: "E. H.",
                                          family: .woodwind,
                                          soundID: "wind.reed.english-horn",
-                                         program: 70)
+                                         program: 70,
+                                         transposition: "-P5")
 
     /// Flute (`flute`), sounding as General MIDI program 74 (Flute) by default.
     public static let flute = Self(catalogID: "flute",
@@ -170,7 +186,8 @@ extension InstrumentCatalog.Entry {
                                         shortName: "Ob. d’am.",
                                         family: .woodwind,
                                         soundID: "wind.reed.oboe-damore",
-                                        program: 69)
+                                        program: 69,
+                                        transposition: "-m3")
 
     /// Piccolo (`piccolo`), sounding as General MIDI program 73 (Piccolo) by default.
     public static let piccolo = Self(catalogID: "piccolo",
@@ -178,7 +195,8 @@ extension InstrumentCatalog.Entry {
                                      shortName: "Picc.",
                                      family: .woodwind,
                                      soundID: "wind.flutes.flute.piccolo",
-                                     program: 73)
+                                     program: 73,
+                                     transposition: "+P8")
 
     /// Soprano Recorder (`soprano-recorder`), sounding as General MIDI program 75 (Recorder) by default.
     public static let sopranoRecorder = Self(catalogID: "soprano-recorder",
@@ -186,7 +204,8 @@ extension InstrumentCatalog.Entry {
                                              shortName: "S. Rec.",
                                              family: .woodwind,
                                              soundID: "wind.flutes.recorder.soprano",
-                                             program: 75)
+                                             program: 75,
+                                             transposition: "+P8")
 
     /// Soprano Saxophone (`soprano-saxophone`), sounding as General MIDI program 65 (Soprano Sax) by default.
     public static let sopranoSaxophone = Self(catalogID: "soprano-saxophone",
@@ -194,7 +213,8 @@ extension InstrumentCatalog.Entry {
                                               shortName: "S. Sax.",
                                               family: .woodwind,
                                               soundID: "wind.reed.saxophone.soprano",
-                                              program: 65)
+                                              program: 65,
+                                              transposition: "-M2")
 
     /// Tenor Recorder (`tenor-recorder`), sounding as General MIDI program 75 (Recorder) by default.
     public static let tenorRecorder = Self(catalogID: "tenor-recorder",
@@ -210,7 +230,8 @@ extension InstrumentCatalog.Entry {
                                             shortName: "T. Sax.",
                                             family: .woodwind,
                                             soundID: "wind.reed.saxophone.tenor",
-                                            program: 67)
+                                            program: 67,
+                                            transposition: "-M9")
 
     // MARK: Internal Type Properties
 

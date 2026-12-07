@@ -58,7 +58,8 @@ extension InstrumentCatalog.Entry {
                                    shortName: "T.",
                                    family: .voice,
                                    soundID: "voice.tenor",
-                                   program: 54)
+                                   program: 54,
+                                   transposition: "-P8")
 
     /// Treble (`treble`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let treble = Self(catalogID: "treble",

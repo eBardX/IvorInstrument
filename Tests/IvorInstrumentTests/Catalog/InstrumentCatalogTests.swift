@@ -113,6 +113,71 @@ extension InstrumentCatalogTests {
     }
 
     @Test
+    func pendingUpdate_changedEntry() throws {
+        let copy = try staleCopy(edited: false)
+        let update = try #require(InstrumentCatalog.pendingUpdate(for: copy))
+
+        #expect(update.entry == .clarinetInBFlat)
+        #expect(update.changedFields == [.transposition])
+        #expect(!update.isEdited)
+    }
+
+    @Test
+    func pendingUpdate_editedCopy() throws {
+        let copy = try staleCopy(edited: true)
+
+        #expect(InstrumentCatalog.pendingUpdate(for: copy)?.isEdited == true)
+    }
+
+    @Test
+    func pendingUpdate_missingEntry() throws {
+        var copy = try makeInstrument("Kazoo")
+
+        copy.origin = Instrument.Origin(catalogID: "kazoo",
+                                        snapshot: Instrument.Profile())
+
+        #expect(InstrumentCatalog.pendingUpdate(for: copy) == nil)
+    }
+
+    @Test
+    func pendingUpdate_noneForFreshCopiesOrPlainDefinitions() {
+        for entry in InstrumentCatalog.entries {
+            #expect(InstrumentCatalog.pendingUpdate(for: entry.instrument()) == nil, "\(entry.catalogID)")
+        }
+
+        #expect(InstrumentCatalog.pendingUpdate(for: .vanilla) == nil)
+    }
+
+    @Test
+    func primaries_expected() {
+        let ids = InstrumentCatalog.entries.filter(\.isPrimary).map(\.catalogID.stringValue)
+
+        #expect(Set(ids) == ["horn-in-f",
+                             "trumpet-in-b-flat",
+                             "clarinet-in-b-flat",
+                             "wagner-tuba-in-b-flat",
+                             "double-bass"])
+    }
+
+    @Test
+    func primaries_oneInEachGroup() {
+        let bySound = Dictionary(grouping: InstrumentCatalog.entries) { $0.profile.soundID?.stringValue ?? "" }
+        let byBase = Dictionary(grouping: InstrumentCatalog.entries) {
+            InstrumentCatalog.NameNormalizer.baseName(of: $0.name).lowercased()
+        }
+
+        for (group, entries) in Array(bySound) + Array(byBase) {
+            let primaries = entries.filter(\.isPrimary).count
+
+            #expect(primaries <= 1, "\(group)")
+
+            if entries.count > 1 {
+                #expect(primaries == 1, "\(group)")
+            }
+        }
+    }
+
+    @Test
     func search_emptyReturnsAll() {
         #expect(InstrumentCatalog.search("") == InstrumentCatalog.entries)
         #expect(InstrumentCatalog.search("  \n") == InstrumentCatalog.entries)
@@ -161,5 +226,60 @@ extension InstrumentCatalogTests {
                       "baritone-saxophone"])
     func transposingVariantsPresent(catalogID: String) {
         #expect(InstrumentCatalog.entry(Instrument.CatalogID(catalogID)) != nil)
+    }
+
+    @Test
+    func transpositions_matchTable() {
+        let table: [String: String] = ["piccolo": "+P8",
+                                       "alto-flute": "-P4",
+                                       "bass-flute": "-P8",
+                                       "soprano-recorder": "+P8",
+                                       "bass-recorder": "+P8",
+                                       "oboe-d-amore": "-m3",
+                                       "english-horn": "-P5",
+                                       "clarinet-in-e-flat": "+m3",
+                                       "clarinet-in-b-flat": "-M2",
+                                       "clarinet-in-a": "-m3",
+                                       "basset-horn": "-P5",
+                                       "alto-clarinet": "-M6",
+                                       "bass-clarinet": "-M9",
+                                       "contrabass-clarinet": "-M16",
+                                       "contrabassoon": "-P8",
+                                       "soprano-saxophone": "-M2",
+                                       "alto-saxophone": "-M6",
+                                       "tenor-saxophone": "-M9",
+                                       "baritone-saxophone": "-M13",
+                                       "bass-saxophone": "-M16",
+                                       "horn-in-f": "-P5",
+                                       "horn-in-e-flat": "-M6",
+                                       "piccolo-trumpet-in-b-flat": "+m7",
+                                       "trumpet-in-d": "+M2",
+                                       "trumpet-in-b-flat": "-M2",
+                                       "cornet-in-b-flat": "-M2",
+                                       "flugelhorn": "-M2",
+                                       "mellophone": "-P5",
+                                       "wagner-tuba-in-b-flat": "-M2",
+                                       "wagner-tuba-in-f": "-P5",
+                                       "glockenspiel": "+P15",
+                                       "crotales": "+P15",
+                                       "xylophone": "+P8",
+                                       "celesta": "+P8",
+                                       "guitar": "-P8",
+                                       "steel-string-guitar": "-P8",
+                                       "electric-guitar": "-P8",
+                                       "bass-guitar": "-P8",
+                                       "fretless-bass-guitar": "-P8",
+                                       "banjo": "-P8",
+                                       "double-bass": "-P8",
+                                       "five-string-double-bass": "-P8",
+                                       "violone": "-P8",
+                                       "tenor": "-P8"]
+
+        #expect(table.count == 44)
+
+        for entry in InstrumentCatalog.entries {
+            #expect(entry.profile.transposition?.stringValue == table[entry.catalogID.stringValue],
+                    "\(entry.catalogID)")
+        }
     }
 }

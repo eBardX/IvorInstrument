@@ -15,6 +15,12 @@ extension InstrumentCatalog {
         /// The ID of this entry, which never changes once the entry ships.
         public let catalogID: Instrument.CatalogID
 
+        /// A Boolean value indicating whether this entry is the one to choose when an imported
+        /// instrument matches several entries equally well: entries sharing a sound ID, or
+        /// sharing a name but for their key, such as the horns in F and in E♭ (see
+        /// ``InstrumentCatalog/match(name:soundID:transposition:)``).
+        public let isPrimary: Bool
+
         /// The display name.
         public let name: String
 
@@ -35,15 +41,19 @@ extension InstrumentCatalog {
                       shortName: String,
                       family: Instrument.Family,
                       soundID: String,
-                      program: Int) {
-            // swiftlint:disable force_unwrapping
+                      program: Int,
+                      transposition: String? = nil,
+                      isPrimary: Bool = false) {
+            // swiftlint:disable force_try force_unwrapping
             self.catalogID = Instrument.CatalogID(stringValue: catalogID)!
+            self.isPrimary = isPrimary
             self.name = name
             self.profile = Instrument.Profile(family: family,
                                               soundID: Instrument.SoundID(stringValue: soundID)!,
-                                              defaultProgram: Instrument.DefaultProgram(program: program)!)
+                                              defaultProgram: Instrument.DefaultProgram(program: program)!,
+                                              transposition: transposition.map { try! Instrument.Transposition(stringValue: $0) })
             self.shortName = shortName
-            // swiftlint:enable force_unwrapping
+            // swiftlint:enable force_try force_unwrapping
         }
     }
 }

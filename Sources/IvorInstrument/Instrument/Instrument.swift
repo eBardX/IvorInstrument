@@ -40,7 +40,7 @@ public struct Instrument {
     public private(set) var name: String
 
     /// Where this definition was copied from, or `nil` if it wasn’t copied from the catalog.
-    public private(set) var origin: Origin?
+    public internal(set) var origin: Origin?
 
     /// The facts about the instrument.
     public var profile: Profile

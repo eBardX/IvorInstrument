@@ -56,6 +56,24 @@ extension InstrumentCatalog {
         entry(origin.catalogID).map { $0.profile != origin.snapshot } ?? false
     }
 
+    /// Returns what updating a copy of a catalog entry would take up from the catalog.
+    ///
+    /// - Parameter instrument: The instrument definition.
+    ///
+    /// - Returns:  The pending update, or `nil` if `instrument` isn’t a copy of a catalog entry,
+    ///             the catalog no longer has the entry, or the entry hasn’t changed since the
+    ///             copy was made or last updated (see ``hasChanged(_:)``).
+    public static func pendingUpdate(for instrument: Instrument) -> PendingUpdate? {
+        guard let origin = instrument.origin,
+              let entry = entry(origin.catalogID),
+              entry.profile != origin.snapshot
+        else { return nil }
+
+        return PendingUpdate(changedFields: origin.snapshot.differingFields(from: entry.profile),
+                             entry: entry,
+                             isEdited: instrument.isEdited)
+    }
+
     /// Returns the catalog entries whose name or short name contains the given text, ignoring
     /// case and diacritics, so that `"flugel"` finds “Flügelhorn.”
     ///

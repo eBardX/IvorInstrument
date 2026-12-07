@@ -10,7 +10,8 @@ extension InstrumentCatalog.Entry {
                                    shortName: "Bjo.",
                                    family: .pluckedString,
                                    soundID: "pluck.banjo",
-                                   program: 106)
+                                   program: 106,
+                                   transposition: "-P8")
 
     /// Bass Guitar (`bass-guitar`), sounding as General MIDI program 34 (Fingered Bass) by default.
     public static let bassGuitar = Self(catalogID: "bass-guitar",
@@ -18,7 +19,8 @@ extension InstrumentCatalog.Entry {
                                         shortName: "B. Gtr.",
                                         family: .pluckedString,
                                         soundID: "pluck.bass.electric",
-                                        program: 34)
+                                        program: 34,
+                                        transposition: "-P8")
 
     /// Electric Guitar (`electric-guitar`), sounding as General MIDI program 28 (Clean Electric Guitar) by default.
     public static let electricGuitar = Self(catalogID: "electric-guitar",
@@ -26,7 +28,8 @@ extension InstrumentCatalog.Entry {
                                             shortName: "E. Gtr.",
                                             family: .pluckedString,
                                             soundID: "pluck.guitar.electric",
-                                            program: 28)
+                                            program: 28,
+                                            transposition: "-P8")
 
     /// Fretless Bass Guitar (`fretless-bass-guitar`), sounding as General MIDI program 36 (Fretless Bass) by default.
     public static let fretlessBassGuitar = Self(catalogID: "fretless-bass-guitar",
@@ -34,7 +37,8 @@ extension InstrumentCatalog.Entry {
                                                 shortName: "Fl. B. Gtr.",
                                                 family: .pluckedString,
                                                 soundID: "pluck.bass.fretless",
-                                                program: 36)
+                                                program: 36,
+                                                transposition: "-P8")
 
     /// Guitar (`guitar`), sounding as General MIDI program 25 (Nylon Guitar) by default.
     public static let guitar = Self(catalogID: "guitar",
@@ -42,7 +46,8 @@ extension InstrumentCatalog.Entry {
                                     shortName: "Gtr.",
                                     family: .pluckedString,
                                     soundID: "pluck.guitar.nylon-string",
-                                    program: 25)
+                                    program: 25,
+                                    transposition: "-P8")
 
     /// Harp (`harp`), sounding as General MIDI program 47 (Orchestral Harp) by default.
     public static let harp = Self(catalogID: "harp",
@@ -106,7 +111,8 @@ extension InstrumentCatalog.Entry {
                                                shortName: "Gtr.",
                                                family: .pluckedString,
                                                soundID: "pluck.guitar.steel-string",
-                                               program: 26)
+                                               program: 26,
+                                               transposition: "-P8")
 
     /// Theorbo (`theorbo`), sounding as General MIDI program 25 (Nylon Guitar) by default.
     public static let theorbo = Self(catalogID: "theorbo",

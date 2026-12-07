@@ -1,0 +1,37 @@
+// © 2026 John Gary Pusey (see LICENSE.md)
+
+extension Instrument.Profile {
+
+    // MARK: Public Nested Types
+
+    /// The facts a profile holds, for saying which of them differ between two profiles (see
+    /// ``Instrument/Profile/differingFields(from:)``).
+    public enum Field {
+        /// The General MIDI program the instrument sounds as by default.
+        case defaultProgram
+
+        /// The family the instrument belongs to.
+        case family
+
+        /// The MusicXML standard sound the instrument corresponds to.
+        case soundID
+
+        /// The interval the instrument sounds from its written pitch.
+        case transposition
+    }
+}
+
+// MARK: - CaseIterable
+
+extension Instrument.Profile.Field: CaseIterable {
+}
+
+// MARK: - Hashable
+
+extension Instrument.Profile.Field: Hashable {
+}
+
+// MARK: - Sendable
+
+extension Instrument.Profile.Field: Sendable {
+}

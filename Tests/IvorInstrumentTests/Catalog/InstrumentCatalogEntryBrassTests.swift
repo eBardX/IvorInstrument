@@ -49,6 +49,7 @@ extension InstrumentCatalogEntryBrassTests {
         #expect(entry.shortName == "W. Tba.")
         #expect(try entry.profile == Instrument.Profile(family: .brass,
                                                         soundID: "brass.wagner-tuba",
-                                                        defaultProgram: makeProgram(61)))
+                                                        defaultProgram: makeProgram(61),
+                                                        transposition: makeTransposition("-P5")))
     }
 }

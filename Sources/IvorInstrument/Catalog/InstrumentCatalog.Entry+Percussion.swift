@@ -18,7 +18,8 @@ extension InstrumentCatalog.Entry {
                                       shortName: "Crot.",
                                       family: .percussion,
                                       soundID: "metal.crotales",
-                                      program: 10)
+                                      program: 10,
+                                      transposition: "+P15")
 
     /// Glockenspiel (`glockenspiel`), sounding as General MIDI program 10 (Glockenspiel) by default.
     public static let glockenspiel = Self(catalogID: "glockenspiel",
@@ -26,7 +27,8 @@ extension InstrumentCatalog.Entry {
                                           shortName: "Glk.",
                                           family: .percussion,
                                           soundID: "pitched-percussion.glockenspiel",
-                                          program: 10)
+                                          program: 10,
+                                          transposition: "+P15")
 
     /// Kalimba (`kalimba`), sounding as General MIDI program 109 (Kalimba) by default.
     public static let kalimba = Self(catalogID: "kalimba",
@@ -82,7 +84,8 @@ extension InstrumentCatalog.Entry {
                                        shortName: "Xyl.",
                                        family: .percussion,
                                        soundID: "pitched-percussion.xylophone",
-                                       program: 14)
+                                       program: 14,
+                                       transposition: "+P8")
 
     // MARK: Internal Type Properties
 

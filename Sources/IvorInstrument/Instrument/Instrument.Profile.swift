@@ -24,12 +24,17 @@ extension Instrument {
         /// - Parameter defaultProgram: The General MIDI program the instrument sounds as when
         ///                             nothing else assigns it a sound, or `nil` for none.
         ///                             Defaults to `nil`.
+        /// - Parameter transposition:  The interval the instrument sounds from its written
+        ///                             pitch, or `nil` if it sounds as written. Defaults to
+        ///                             `nil`.
         public init(family: Family? = nil,
                     soundID: SoundID? = nil,
-                    defaultProgram: DefaultProgram? = nil) {
+                    defaultProgram: DefaultProgram? = nil,
+                    transposition: Transposition? = nil) {
             self.defaultProgram = defaultProgram
             self.family = family
             self.soundID = soundID
+            self.transposition = transposition
         }
 
         // MARK: Public Instance Properties
@@ -43,6 +48,10 @@ extension Instrument {
 
         /// The MusicXML standard sound the instrument corresponds to, or `nil` for none.
         public var soundID: SoundID?
+
+        /// The interval the instrument sounds from its written pitch, or `nil` if it sounds as
+        /// written.
+        public var transposition: Transposition?
     }
 }
 
@@ -55,7 +64,36 @@ extension Instrument.Profile {
     /// A Boolean value indicating whether this profile holds no facts at all, as an
     /// unconstrained instrument’s does.
     public var isEmpty: Bool {
-        defaultProgram == nil && family == nil && soundID == nil
+        defaultProgram == nil && family == nil && soundID == nil && transposition == nil
+    }
+
+    // MARK: Public Instance Methods
+
+    /// Returns the facts that differ between this profile and another.
+    ///
+    /// - Parameter other:  The profile to compare with.
+    ///
+    /// - Returns:  The fields whose values differ; empty if the profiles are equal.
+    public func differingFields(from other: Self) -> Set<Field> {
+        var fields: Set<Field> = []
+
+        if defaultProgram != other.defaultProgram {
+            fields.insert(.defaultProgram)
+        }
+
+        if family != other.family {
+            fields.insert(.family)
+        }
+
+        if soundID != other.soundID {
+            fields.insert(.soundID)
+        }
+
+        if transposition != other.transposition {
+            fields.insert(.transposition)
+        }
+
+        return fields
     }
 }
 
@@ -78,7 +116,9 @@ extension Instrument.Profile: Codable {
                       soundID: container.decodeIfPresent(Instrument.SoundID.self,
                                                          forKey: .soundID),
                       defaultProgram: container.decodeIfPresent(Instrument.DefaultProgram.self,
-                                                                forKey: .defaultProgram))
+                                                                forKey: .defaultProgram),
+                      transposition: container.decodeIfPresent(Instrument.Transposition.self,
+                                                               forKey: .transposition))
     }
 
     // MARK: Public Instance Methods
@@ -102,6 +142,9 @@ extension Instrument.Profile: Codable {
 
         try container.encodeIfPresent(defaultProgram,
                                       forKey: .defaultProgram)
+
+        try container.encodeIfPresent(transposition,
+                                      forKey: .transposition)
     }
 
     // MARK: Private Nested Types
@@ -110,6 +153,7 @@ extension Instrument.Profile: Codable {
         case defaultProgram
         case family
         case soundID
+        case transposition
     }
 }
 

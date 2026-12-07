@@ -26,7 +26,8 @@ extension InstrumentCatalog.Entry {
                                      shortName: "Cel.",
                                      family: .keyboard,
                                      soundID: "keyboard.celesta",
-                                     program: 9)
+                                     program: 9,
+                                     transposition: "+P8")
 
     /// Clavichord (`clavichord`), sounding as General MIDI program 7 (Harpsichord) by default.
     public static let clavichord = Self(catalogID: "clavichord",

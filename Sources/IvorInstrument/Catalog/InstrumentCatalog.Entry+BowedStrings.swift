@@ -26,7 +26,9 @@ extension InstrumentCatalog.Entry {
                                         shortName: "Cb.",
                                         family: .bowedString,
                                         soundID: "strings.contrabass",
-                                        program: 44)
+                                        program: 44,
+                                        transposition: "-P8",
+                                        isPrimary: true)
 
     /// Erhu (`erhu`), sounding as General MIDI program 111 (Fiddle) by default.
     public static let erhu = Self(catalogID: "erhu",
@@ -50,7 +52,8 @@ extension InstrumentCatalog.Entry {
                                                   shortName: "Cb.",
                                                   family: .bowedString,
                                                   soundID: "strings.contrabass",
-                                                  program: 44)
+                                                  program: 44,
+                                                  transposition: "-P8")
 
     /// Hardanger Fiddle (`hardanger-fiddle`), sounding as General MIDI program 111 (Fiddle) by default.
     public static let hardangerFiddle = Self(catalogID: "hardanger-fiddle",
@@ -114,7 +117,8 @@ extension InstrumentCatalog.Entry {
                                      shortName: "Vne.",
                                      family: .bowedString,
                                      soundID: "strings.viol.violone",
-                                     program: 44)
+                                     program: 44,
+                                     transposition: "-P8")
 
     // MARK: Internal Type Properties
 

@@ -20,7 +20,8 @@ extension InstrumentCatalogEntryTests {
         #expect(entry.shortName == "Cl.")
         #expect(try entry.profile == Instrument.Profile(family: .woodwind,
                                                         soundID: "wind.reed.clarinet.bflat",
-                                                        defaultProgram: makeProgram(72)))
+                                                        defaultProgram: makeProgram(72),
+                                                        transposition: makeTransposition("-M2")))
     }
 
     @Test

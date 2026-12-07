@@ -5,6 +5,7 @@ import Foundation
 import IvorTiming
 import IvorTuning
 import Testing
+import XestiTools
 
 // MARK: -
 
@@ -25,6 +26,10 @@ internal func encodedJSON(_ value: some Encodable) throws -> String {
     return try #require(String(bytes: encoder.encode(value), encoding: .utf8))
 }
 
+internal func major(_ fifths: Int) throws -> Key {
+    try #require(Key.diatonic(fifths: fifths, mode: .major))
+}
+
 internal func makeInstrument(_ name: String,
                              shortName: String? = nil,
                              profile: Instrument.Profile = Instrument.Profile()) throws -> Instrument {
@@ -39,6 +44,18 @@ internal func makeProgram(_ program: Int,
                                            bank: bank))
 }
 
+internal func makeTransposition(_ stringValue: String) throws -> Instrument.Transposition {
+    try Instrument.Transposition(stringValue: stringValue)
+}
+
+internal func match(_ name: String?,
+                    soundID: Instrument.SoundID? = nil,
+                    hint: InstrumentCatalog.TranspositionHint? = nil) -> String? {
+    InstrumentCatalog.match(name: name,
+                            soundID: soundID,
+                            transposition: hint)?.catalogID.stringValue
+}
+
 // The pitch of this letter and accidental in octave 4.
 internal func octave4Pitch(_ letter: Pitch.Letter,
                            _ accidental: Pitch.Accidental) -> Pitch {
@@ -47,10 +64,44 @@ internal func octave4Pitch(_ letter: Pitch.Letter,
           octave: .init(intValue: 4)!)        // swiftlint:disable:this force_unwrapping
 }
 
+internal func pitch(_ plain: String) -> Pitch {
+    Pitch(plain: plain)!        // swiftlint:disable:this force_unwrapping
+}
+
 // A positive wall duration of `numerator / denominator` seconds, which must be exact as a
 // `Double`.
 internal func positiveSeconds(_ numerator: Int,
                               _ denominator: Int = 1) -> PositiveDuration<WallDuration> {
     // swiftlint:disable:next force_unwrapping
     PositiveDuration(WallDuration(doubleValue: Double(numerator) / Double(denominator))!)!
+}
+
+// The number of semitones from C0 to this pitch, for comparing pitches by how they sound.
+internal func semitones(_ pitch: Pitch) -> Int {
+    let letter = [Pitch.Letter.c: 0, .d: 2, .e: 4, .f: 5, .g: 7, .a: 9, .b: 11][pitch.letter] ?? 0
+
+    return (12 * pitch.octave.intValue) + letter + pitch.accidental.order
+}
+
+//
+// A copy of the clarinet in B♭ made before it had a transposition, as stage 1's catalog
+// gave it; edited, if asked, by a changed program.
+//
+internal func staleCopy(edited: Bool) throws -> Instrument {
+    var old = InstrumentCatalog.Entry.clarinetInBFlat.profile
+
+    old.transposition = nil
+
+    var copy = try makeInstrument("Clarinet in B♭",
+                                  shortName: "Cl.",
+                                  profile: old)
+
+    copy.origin = Instrument.Origin(catalogID: "clarinet-in-b-flat",
+                                    snapshot: old)
+
+    if edited {
+        copy.profile.defaultProgram = try makeProgram(71)
+    }
+
+    return copy
 }
