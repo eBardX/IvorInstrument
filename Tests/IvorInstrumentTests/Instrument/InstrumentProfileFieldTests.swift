@@ -13,12 +13,14 @@ extension InstrumentProfileFieldTests {
     func allCases() {
         #expect(Instrument.Profile.Field.allCases == [.defaultProgram,
                                                       .family,
+                                                      .isPedalHarp,
+                                                      .ranges,
                                                       .soundID,
                                                       .transposition])
     }
 
     @Test
     func hashable() {
-        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 4)
+        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 6)
     }
 }

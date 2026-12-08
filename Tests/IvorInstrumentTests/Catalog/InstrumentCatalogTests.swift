@@ -23,7 +23,14 @@ extension InstrumentCatalogTests {
 
     @Test
     func entries_count() {
-        #expect(InstrumentCatalog.entries.count == 104)
+        #expect(InstrumentCatalog.entries.count == 42)
+    }
+
+    @Test
+    func entries_everyEntryHasRanges() {
+        for entry in InstrumentCatalog.entries {
+            #expect(entry.profile.ranges != nil, "\(entry.catalogID)")
+        }
     }
 
     @Test
@@ -35,11 +42,52 @@ extension InstrumentCatalogTests {
     }
 
     @Test
+    func entries_fixedPitchHavePossibleRangeOnly() {
+        let fixed: Set = ["glockenspiel",
+                          "xylophone",
+                          "marimba",
+                          "vibraphone",
+                          "tubular-bells",
+                          "piano",
+                          "celesta",
+                          "organ",
+                          "harp"]
+
+        for entry in InstrumentCatalog.entries where fixed.contains(entry.catalogID.stringValue) {
+            #expect(entry.profile.ranges?.professional == nil, "\(entry.catalogID)")
+            #expect(entry.profile.ranges?.amateur == nil, "\(entry.catalogID)")
+        }
+    }
+
+    @Test
+    func entries_harpIsOnlyPedalHarp() {
+        let pedalHarps = InstrumentCatalog.entries.filter(\.profile.isPedalHarp).map(\.catalogID.stringValue)
+
+        #expect(pedalHarps == ["harp"])
+    }
+
+    @Test
     func entries_namesAreNormalized() {
         for entry in InstrumentCatalog.entries {
             #expect(entry.name == entry.name.trimmingCharacters(in: .whitespacesAndNewlines), "\(entry.catalogID)")
             #expect(!entry.name.isEmpty, "\(entry.catalogID)")
             #expect(entry.shortName.map { !$0.isEmpty } ?? true, "\(entry.catalogID)")
+        }
+    }
+
+    @Test
+    func entries_rangesRoundTrip() throws {
+        for entry in InstrumentCatalog.entries {
+            let ranges = try #require(entry.profile.ranges, "\(entry.catalogID)")
+
+            #expect(try codingRoundTrip(ranges) == ranges, "\(entry.catalogID)")
+        }
+    }
+
+    @Test
+    func entries_rangesSoundThroughTransposition() {
+        for entry in InstrumentCatalog.entries {
+            #expect(entry.profile.ranges?.sounding(through: entry.profile.transposition) != nil, "\(entry.catalogID)")
         }
     }
 
@@ -155,7 +203,6 @@ extension InstrumentCatalogTests {
         #expect(Set(ids) == ["horn-in-f",
                              "trumpet-in-b-flat",
                              "clarinet-in-b-flat",
-                             "wagner-tuba-in-b-flat",
                              "double-bass"])
     }
 
@@ -185,8 +232,8 @@ extension InstrumentCatalogTests {
 
     @Test
     func search_ignoresCaseAndDiacritics() {
-        #expect(InstrumentCatalog.search("FLUGEL").map(\.catalogID) == ["flugelhorn"])
-        #expect(InstrumentCatalog.search("bandoneon").map(\.catalogID) == ["bandoneon"])
+        #expect(InstrumentCatalog.search("CELESTA").map(\.catalogID) == ["celesta"])
+        #expect(InstrumentCatalog.search("célesta").map(\.catalogID) == ["celesta"])
     }
 
     @Test
@@ -200,22 +247,16 @@ extension InstrumentCatalogTests {
     func search_preservesOrder() {
         let ids = InstrumentCatalog.search(" clarinet ").map(\.catalogID.stringValue)
 
-        #expect(ids == ["clarinet-in-e-flat",
-                        "clarinet-in-b-flat",
+        #expect(ids == ["clarinet-in-b-flat",
                         "clarinet-in-a",
-                        "alto-clarinet",
-                        "bass-clarinet",
-                        "contrabass-clarinet"])
+                        "bass-clarinet"])
     }
 
     @Test(arguments: ["clarinet-in-b-flat",
                       "clarinet-in-a",
-                      "clarinet-in-e-flat",
                       "horn-in-f",
-                      "horn-in-e-flat",
                       "trumpet-in-b-flat",
                       "trumpet-in-c",
-                      "trumpet-in-d",
                       "piccolo",
                       "double-bass",
                       "guitar",
@@ -233,49 +274,25 @@ extension InstrumentCatalogTests {
         let table: [String: String] = ["piccolo": "+P8",
                                        "alto-flute": "-P4",
                                        "bass-flute": "-P8",
-                                       "soprano-recorder": "+P8",
-                                       "bass-recorder": "+P8",
-                                       "oboe-d-amore": "-m3",
                                        "english-horn": "-P5",
-                                       "clarinet-in-e-flat": "+m3",
                                        "clarinet-in-b-flat": "-M2",
                                        "clarinet-in-a": "-m3",
-                                       "basset-horn": "-P5",
-                                       "alto-clarinet": "-M6",
                                        "bass-clarinet": "-M9",
-                                       "contrabass-clarinet": "-M16",
                                        "contrabassoon": "-P8",
                                        "soprano-saxophone": "-M2",
                                        "alto-saxophone": "-M6",
                                        "tenor-saxophone": "-M9",
                                        "baritone-saxophone": "-M13",
-                                       "bass-saxophone": "-M16",
                                        "horn-in-f": "-P5",
-                                       "horn-in-e-flat": "-M6",
-                                       "piccolo-trumpet-in-b-flat": "+m7",
-                                       "trumpet-in-d": "+M2",
                                        "trumpet-in-b-flat": "-M2",
-                                       "cornet-in-b-flat": "-M2",
-                                       "flugelhorn": "-M2",
-                                       "mellophone": "-P5",
-                                       "wagner-tuba-in-b-flat": "-M2",
-                                       "wagner-tuba-in-f": "-P5",
                                        "glockenspiel": "+P15",
-                                       "crotales": "+P15",
                                        "xylophone": "+P8",
                                        "celesta": "+P8",
                                        "guitar": "-P8",
-                                       "steel-string-guitar": "-P8",
-                                       "electric-guitar": "-P8",
-                                       "bass-guitar": "-P8",
-                                       "fretless-bass-guitar": "-P8",
-                                       "banjo": "-P8",
                                        "double-bass": "-P8",
-                                       "five-string-double-bass": "-P8",
-                                       "violone": "-P8",
                                        "tenor": "-P8"]
 
-        #expect(table.count == 44)
+        #expect(table.count == 20)
 
         for entry in InstrumentCatalog.entries {
             #expect(entry.profile.transposition?.stringValue == table[entry.catalogID.stringValue],

@@ -11,16 +11,17 @@ struct InstrumentCatalogEntryWoodwindsTests {
 
 extension InstrumentCatalogEntryWoodwindsTests {
     @Test
-    func bassetHorn() throws {
-        let entry = InstrumentCatalog.Entry.bassetHorn
+    func bassClarinet() throws {
+        let entry = InstrumentCatalog.Entry.bassClarinet
 
-        #expect(entry.catalogID == "basset-horn")
-        #expect(entry.name == "Basset Horn")
-        #expect(entry.shortName == "Bst. Hn.")
+        #expect(entry.catalogID == "bass-clarinet")
+        #expect(entry.name == "Bass Clarinet")
+        #expect(entry.shortName == "B. Cl.")
         #expect(try entry.profile == Instrument.Profile(family: .woodwind,
-                                                        soundID: "wind.reed.basset-horn",
+                                                        soundID: "wind.reed.clarinet.bass",
                                                         defaultProgram: makeProgram(72),
-                                                        transposition: makeTransposition("-P5")))
+                                                        transposition: makeTransposition("-M9"),
+                                                        ranges: makeRanges("C3...G6 | C3...E6 | E♭3...C6")))
     }
 
     @Test
@@ -38,27 +39,16 @@ extension InstrumentCatalogEntryWoodwindsTests {
                         "flute",
                         "alto-flute",
                         "bass-flute",
-                        "soprano-recorder",
-                        "alto-recorder",
-                        "tenor-recorder",
-                        "bass-recorder",
                         "oboe",
-                        "oboe-d-amore",
                         "english-horn",
-                        "clarinet-in-e-flat",
                         "clarinet-in-b-flat",
                         "clarinet-in-a",
-                        "basset-horn",
-                        "alto-clarinet",
                         "bass-clarinet",
-                        "contrabass-clarinet",
                         "bassoon",
                         "contrabassoon",
                         "soprano-saxophone",
                         "alto-saxophone",
                         "tenor-saxophone",
-                        "baritone-saxophone",
-                        "bass-saxophone",
-                        "harmonica"])
+                        "baritone-saxophone"])
     }
 }

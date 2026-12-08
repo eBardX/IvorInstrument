@@ -10,7 +10,8 @@ extension InstrumentCatalog.Entry {
                                   shortName: "A.",
                                   family: .voice,
                                   soundID: "voice.alto",
-                                  program: 54)
+                                  program: 54,
+                                  ranges: "E3...A5 | F3...F5 | G3...D5")
 
     /// Baritone (`baritone`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let baritone = Self(catalogID: "baritone",
@@ -18,7 +19,8 @@ extension InstrumentCatalog.Entry {
                                       shortName: "Bar.",
                                       family: .voice,
                                       soundID: "voice.baritone",
-                                      program: 54)
+                                      program: 54,
+                                      ranges: "F2...A4 | A2...G4 | A2...E4")
 
     /// Bass (`bass`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let bass = Self(catalogID: "bass",
@@ -26,15 +28,8 @@ extension InstrumentCatalog.Entry {
                                   shortName: "B.",
                                   family: .voice,
                                   soundID: "voice.bass",
-                                  program: 54)
-
-    /// Countertenor (`countertenor`), sounding as General MIDI program 54 (Voice Oohs) by default.
-    public static let countertenor = Self(catalogID: "countertenor",
-                                          name: "Countertenor",
-                                          shortName: "Ct.",
-                                          family: .voice,
-                                          soundID: "voice.countertenor",
-                                          program: 54)
+                                  program: 54,
+                                  ranges: "C2...F4 | E2...E4 | F2...C4")
 
     /// Mezzo-soprano (`mezzo-soprano`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let mezzoSoprano = Self(catalogID: "mezzo-soprano",
@@ -42,7 +37,8 @@ extension InstrumentCatalog.Entry {
                                           shortName: "Mz.",
                                           family: .voice,
                                           soundID: "voice.mezzo-soprano",
-                                          program: 54)
+                                          program: 54,
+                                          ranges: "G3...C6 | A3...A5 | A3...F5")
 
     /// Soprano (`soprano`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let soprano = Self(catalogID: "soprano",
@@ -50,7 +46,8 @@ extension InstrumentCatalog.Entry {
                                      shortName: "S.",
                                      family: .voice,
                                      soundID: "voice.soprano",
-                                     program: 54)
+                                     program: 54,
+                                     ranges: "B♭3...F6 | C4...C6 | C4...G5")
 
     /// Tenor (`tenor`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let tenor = Self(catalogID: "tenor",
@@ -59,15 +56,8 @@ extension InstrumentCatalog.Entry {
                                    family: .voice,
                                    soundID: "voice.tenor",
                                    program: 54,
-                                   transposition: "-P8")
-
-    /// Treble (`treble`), sounding as General MIDI program 54 (Voice Oohs) by default.
-    public static let treble = Self(catalogID: "treble",
-                                    name: "Treble",
-                                    shortName: "Tr.",
-                                    family: .voice,
-                                    soundID: "voice.child",
-                                    program: 54)
+                                   transposition: "-P8",
+                                   ranges: "B♭3...D6 | C4...C6 | D4...G5")
 
     // MARK: Internal Type Properties
 
@@ -77,9 +67,7 @@ extension InstrumentCatalog.Entry {
     internal static let voices: [Self] = [soprano,
                                           mezzoSoprano,
                                           alto,
-                                          countertenor,
                                           tenor,
                                           baritone,
-                                          bass,
-                                          treble]
+                                          bass]
 }

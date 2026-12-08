@@ -27,12 +27,20 @@ extension Instrument {
         /// - Parameter transposition:  The interval the instrument sounds from its written
         ///                             pitch, or `nil` if it sounds as written. Defaults to
         ///                             `nil`.
+        /// - Parameter ranges:         The written pitches the instrument can play, or `nil`
+        ///                             for no range. Defaults to `nil`.
+        /// - Parameter isPedalHarp:    Whether the instrument is a pedal harp. Defaults to
+        ///                             `false`.
         public init(family: Family? = nil,
                     soundID: SoundID? = nil,
                     defaultProgram: DefaultProgram? = nil,
-                    transposition: Transposition? = nil) {
+                    transposition: Transposition? = nil,
+                    ranges: Ranges? = nil,
+                    isPedalHarp: Bool = false) {
             self.defaultProgram = defaultProgram
             self.family = family
+            self.isPedalHarp = isPedalHarp
+            self.ranges = ranges
             self.soundID = soundID
             self.transposition = transposition
         }
@@ -45,6 +53,14 @@ extension Instrument {
 
         /// The family the instrument belongs to, or `nil` for none.
         public var family: Family?
+
+        /// A Boolean value indicating whether the instrument is a pedal harp, whose strings are
+        /// set by pedals (see ``HarpPedals``).
+        public var isPedalHarp: Bool
+
+        /// The written pitches the instrument can play, in three grades, or `nil` for no range,
+        /// as an unconstrained instrument has.
+        public var ranges: Ranges?
 
         /// The MusicXML standard sound the instrument corresponds to, or `nil` for none.
         public var soundID: SoundID?
@@ -64,7 +80,12 @@ extension Instrument.Profile {
     /// A Boolean value indicating whether this profile holds no facts at all, as an
     /// unconstrained instrument’s does.
     public var isEmpty: Bool {
-        defaultProgram == nil && family == nil && soundID == nil && transposition == nil
+        defaultProgram == nil
+            && family == nil
+            && soundID == nil
+            && transposition == nil
+            && ranges == nil
+            && !isPedalHarp
     }
 
     // MARK: Public Instance Methods
@@ -93,6 +114,14 @@ extension Instrument.Profile {
             fields.insert(.transposition)
         }
 
+        if ranges != other.ranges {
+            fields.insert(.ranges)
+        }
+
+        if isPedalHarp != other.isPedalHarp {
+            fields.insert(.isPedalHarp)
+        }
+
         return fields
     }
 }
@@ -118,7 +147,11 @@ extension Instrument.Profile: Codable {
                       defaultProgram: container.decodeIfPresent(Instrument.DefaultProgram.self,
                                                                 forKey: .defaultProgram),
                       transposition: container.decodeIfPresent(Instrument.Transposition.self,
-                                                               forKey: .transposition))
+                                                               forKey: .transposition),
+                      ranges: container.decodeIfPresent(Instrument.Ranges.self,
+                                                        forKey: .ranges),
+                      isPedalHarp: container.decodeIfPresent(Bool.self,
+                                                             forKey: .isPedalHarp) ?? false)
     }
 
     // MARK: Public Instance Methods
@@ -145,6 +178,14 @@ extension Instrument.Profile: Codable {
 
         try container.encodeIfPresent(transposition,
                                       forKey: .transposition)
+
+        try container.encodeIfPresent(ranges,
+                                      forKey: .ranges)
+
+        if isPedalHarp {
+            try container.encode(isPedalHarp,
+                                 forKey: .isPedalHarp)
+        }
     }
 
     // MARK: Private Nested Types
@@ -152,6 +193,8 @@ extension Instrument.Profile: Codable {
     private enum CodingKeys: String, CodingKey {
         case defaultProgram
         case family
+        case isPedalHarp
+        case ranges
         case soundID
         case transposition
     }

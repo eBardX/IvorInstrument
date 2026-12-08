@@ -13,12 +13,12 @@ extension InstrumentCatalog {
     /// the same as `.exact(nil)`: most files leave transposition out for an instrument that
     /// sounds as written, so silence can’t rule out a transposing entry.
     public enum TranspositionHint {
-        /// The file states the transposition exactly, as MusicXML and ABC do; `nil` if it
+        /// A transposition the file states exactly, as MusicXML and ABC do; `nil` if the file
         /// states that the instrument sounds as written.
         case exact(Instrument.Transposition?)
 
-        /// The file names only the pitch class a written C sounds as, as Guido does (`B♭` for
-        /// a clarinet in B♭).
+        /// The pitch class a written C sounds as, when that’s all the file names, as Guido
+        /// does (`B♭` for a clarinet in B♭).
         case pitchClass(PitchClass)
     }
 }

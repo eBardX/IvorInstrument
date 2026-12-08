@@ -91,7 +91,7 @@ extension InstrumentTests {
     @Test
     func isEdited_falseWithoutOrigin() throws {
         let instrument = try makeInstrument("Synth",
-                                            profile: Instrument.Profile(family: .electronic))
+                                            profile: Instrument.Profile(family: .keyboard))
 
         #expect(!instrument.isEdited)
     }

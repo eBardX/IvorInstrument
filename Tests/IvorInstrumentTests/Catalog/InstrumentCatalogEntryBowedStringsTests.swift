@@ -24,28 +24,20 @@ extension InstrumentCatalogEntryBowedStringsTests {
         #expect(ids == ["violin",
                         "viola",
                         "cello",
-                        "double-bass",
-                        "five-string-double-bass",
-                        "viola-d-amore",
-                        "treble-viol",
-                        "tenor-viol",
-                        "bass-viol",
-                        "violone",
-                        "fiddle",
-                        "hardanger-fiddle",
-                        "hurdy-gurdy",
-                        "erhu"])
+                        "double-bass"])
     }
 
     @Test
-    func violaDAmore() throws {
-        let entry = InstrumentCatalog.Entry.violaDAmore
+    func doubleBass() throws {
+        let entry = InstrumentCatalog.Entry.doubleBass
 
-        #expect(entry.catalogID == "viola-d-amore")
-        #expect(entry.name == "Viola d’Amore")
-        #expect(entry.shortName == "Vla. d’am.")
+        #expect(entry.catalogID == "double-bass")
+        #expect(entry.name == "Double Bass")
+        #expect(entry.shortName == "Cb.")
         #expect(try entry.profile == Instrument.Profile(family: .bowedString,
-                                                        soundID: "strings.viola-damore",
-                                                        defaultProgram: makeProgram(42)))
+                                                        soundID: "strings.contrabass",
+                                                        defaultProgram: makeProgram(44),
+                                                        transposition: makeTransposition("-P8"),
+                                                        ranges: makeRanges("E2...G5 | E2...D5 | E2...E4")))
     }
 }

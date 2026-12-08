@@ -11,15 +11,17 @@ struct InstrumentCatalogEntryPluckedStringsTests {
 
 extension InstrumentCatalogEntryPluckedStringsTests {
     @Test
-    func leverHarp() throws {
-        let entry = InstrumentCatalog.Entry.leverHarp
+    func guitar() throws {
+        let entry = InstrumentCatalog.Entry.guitar
 
-        #expect(entry.catalogID == "lever-harp")
-        #expect(entry.name == "Lever Harp")
-        #expect(entry.shortName == "Hp.")
+        #expect(entry.catalogID == "guitar")
+        #expect(entry.name == "Guitar")
+        #expect(entry.shortName == "Gtr.")
         #expect(try entry.profile == Instrument.Profile(family: .pluckedString,
-                                                        soundID: "pluck.celtic-harp",
-                                                        defaultProgram: makeProgram(47)))
+                                                        soundID: "pluck.guitar.nylon-string",
+                                                        defaultProgram: makeProgram(25),
+                                                        transposition: makeTransposition("-P8"),
+                                                        ranges: makeRanges("E3...B5 | E3...A5 | E3...E5")))
     }
 
     @Test
@@ -34,19 +36,6 @@ extension InstrumentCatalogEntryPluckedStringsTests {
         let ids = InstrumentCatalog.Entry.pluckedStrings.map(\.catalogID.stringValue)
 
         #expect(ids == ["harp",
-                        "lever-harp",
-                        "guitar",
-                        "steel-string-guitar",
-                        "electric-guitar",
-                        "bass-guitar",
-                        "fretless-bass-guitar",
-                        "mandolin",
-                        "banjo",
-                        "ukulele",
-                        "lute",
-                        "theorbo",
-                        "sitar",
-                        "koto",
-                        "shamisen"])
+                        "guitar"])
     }
 }

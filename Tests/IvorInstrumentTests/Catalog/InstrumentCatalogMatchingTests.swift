@@ -15,7 +15,6 @@ extension InstrumentCatalogMatchingTests {
         let aClarinet = try makeTransposition("-m3")
 
         #expect(match("Clarinet", hint: .exact(aClarinet)) == "clarinet-in-a")
-        #expect(try match("Horn", hint: .exact(makeTransposition("-M6"))) == "horn-in-e-flat")
     }
 
     @Test
@@ -48,11 +47,12 @@ extension InstrumentCatalogMatchingTests {
     func name_shortName() {
         #expect(match("Vln.") == "violin")
         #expect(match("Hn.") == "horn-in-f")
+        #expect(match("Hp.") == "harp")
     }
 
     @Test
-    func name_tiesWithoutPrimaryAreNil() {
-        #expect(match("Gtr.") == nil)
+    func name_shortNameTieTakesPrimary() {
+        #expect(match("Tpt.") == "trumpet-in-b-flat")
     }
 
     @Test
@@ -60,12 +60,11 @@ extension InstrumentCatalogMatchingTests {
         #expect(match("Clarinet") == "clarinet-in-b-flat")
         #expect(match("Horn 1") == "horn-in-f")
         #expect(match("Trumpet") == "trumpet-in-b-flat")
-        #expect(match("Wagner Tuba") == "wagner-tuba-in-b-flat")
     }
 
     @Test
     func pitchClassHint() throws {
-        #expect(try match("Trumpet", hint: .pitchClass(PitchClass(stringValue: "D"))) == "trumpet-in-d")
+        #expect(try match("Trumpet", hint: .pitchClass(PitchClass(stringValue: "C"))) == "trumpet-in-c")
         #expect(try match("Clarinet", hint: .pitchClass(PitchClass(stringValue: "A"))) == "clarinet-in-a")
         #expect(try match("Clarinet", hint: .pitchClass(PitchClass(stringValue: "Bb"))) == "clarinet-in-b-flat")
         #expect(try match("Trumpet", hint: .pitchClass(PitchClass(stringValue: "C"))) == "trumpet-in-c")

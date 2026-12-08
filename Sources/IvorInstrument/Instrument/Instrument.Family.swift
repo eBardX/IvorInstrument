@@ -15,10 +15,7 @@ extension Instrument {
         /// Brass instruments.
         case brass
 
-        /// Electronic instruments.
-        case electronic
-
-        /// Keyboard instruments, including the organ and the accordion.
+        /// Keyboard instruments, including the organ.
         case keyboard
 
         /// Pitched percussion instruments, such as the timpani and the mallet instruments.
@@ -30,7 +27,7 @@ extension Instrument {
         /// Voices.
         case voice
 
-        /// Woodwind instruments, including the saxophones and the harmonica.
+        /// Woodwind instruments, including the saxophones.
         case woodwind
     }
 }
@@ -48,8 +45,7 @@ extension Instrument.Family: CaseIterable {
                                           .keyboard,
                                           .pluckedString,
                                           .bowedString,
-                                          .voice,
-                                          .electronic]
+                                          .voice]
 }
 
 // MARK: - Codable

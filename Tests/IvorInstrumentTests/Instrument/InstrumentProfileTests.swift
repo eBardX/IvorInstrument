@@ -21,6 +21,17 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func codingRoundTrip_withRangesAndPedalHarp() throws {
+        let profile = try Instrument.Profile(family: .pluckedString,
+                                             soundID: "pluck.harp",
+                                             defaultProgram: makeProgram(47),
+                                             ranges: makeRanges("C♭1...G♯7"),
+                                             isPedalHarp: true)
+
+        #expect(try codingRoundTrip(profile) == profile)
+    }
+
+    @Test
     func codingRoundTrip_withTransposition() throws {
         let profile = try Instrument.Profile(family: .woodwind,
                                              soundID: "wind.reed.clarinet.bflat",
@@ -28,6 +39,13 @@ extension InstrumentProfileTests {
                                              transposition: makeTransposition("-M2"))
 
         #expect(try codingRoundTrip(profile) == profile)
+    }
+
+    @Test
+    func decode_invalidRangesThrows() {
+        #expect(throws: DecodingError.self) {
+            try decodeJSON(Instrument.Profile.self, #"{"ranges":{"possible":["C7...E3"]}}"#)
+        }
     }
 
     @Test
@@ -45,6 +63,14 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func decode_withoutRangesOrPedalHarp() throws {
+        let profile = try decodeJSON(Instrument.Profile.self, #"{"family":"pluckedString"}"#)
+
+        #expect(profile.ranges == nil)
+        #expect(!profile.isPedalHarp)
+    }
+
+    @Test
     func decode_withoutTransposition() throws {
         let profile = try decodeJSON(Instrument.Profile.self, #"{"family":"woodwind"}"#)
 
@@ -56,7 +82,9 @@ extension InstrumentProfileTests {
         let base = try Instrument.Profile(family: .brass,
                                           soundID: "brass.french-horn",
                                           defaultProgram: makeProgram(61),
-                                          transposition: makeTransposition("-P5"))
+                                          transposition: makeTransposition("-P5"),
+                                          ranges: makeRanges("F♯2...C6"),
+                                          isPedalHarp: true)
 
         var other = base
 
@@ -66,6 +94,12 @@ extension InstrumentProfileTests {
         other.defaultProgram = nil
 
         #expect(base.differingFields(from: other) == [.transposition, .defaultProgram])
+
+        other = base
+        other.ranges = try makeRanges("F♯2...C6 | C3...A5")
+        other.isPedalHarp = false
+
+        #expect(base.differingFields(from: other) == [.ranges, .isPedalHarp])
 
         #expect(base.differingFields(from: Instrument.Profile()) == Set(Instrument.Profile.Field.allCases))
     }
@@ -82,6 +116,23 @@ extension InstrumentProfileTests {
                                              defaultProgram: makeProgram(41))
 
         #expect(try encodedJSON(profile) == #"{"defaultProgram":{"program":41},"family":"bowedString","soundID":"strings.violin"}"#)
+    }
+
+    @Test
+    func encode_pedalHarpFalseLeftOut() throws {
+        let profile = try Instrument.Profile(family: .pluckedString,
+                                             ranges: makeRanges("E3...B5"))
+
+        #expect(try encodedJSON(profile) == #"{"family":"pluckedString","ranges":{"possible":["E3...B5"]}}"#)
+    }
+
+    @Test
+    func encode_withRangesAndPedalHarp() throws {
+        let profile = try Instrument.Profile(family: .pluckedString,
+                                             ranges: makeRanges("C♭1...G♯7"),
+                                             isPedalHarp: true)
+
+        #expect(try encodedJSON(profile) == #"{"family":"pluckedString","isPedalHarp":true,"ranges":{"possible":["C♭1...G♯7"]}}"#)
     }
 
     @Test
@@ -118,6 +169,16 @@ extension InstrumentProfileTests {
         other.transposition = try makeTransposition("-P8")
 
         #expect(other != base)
+
+        other = base
+        other.ranges = try makeRanges("D1...G4")
+
+        #expect(other != base)
+
+        other = base
+        other.isPedalHarp = true
+
+        #expect(other != base)
     }
 
     @Test
@@ -127,5 +188,7 @@ extension InstrumentProfileTests {
         #expect(!Instrument.Profile(soundID: "voice.alto").isEmpty)
         #expect(try !Instrument.Profile(defaultProgram: makeProgram(54)).isEmpty)
         #expect(try !Instrument.Profile(transposition: makeTransposition("+P8")).isEmpty)
+        #expect(try !Instrument.Profile(ranges: makeRanges("A0...C8")).isEmpty)
+        #expect(!Instrument.Profile(isPedalHarp: true).isEmpty)
     }
 }

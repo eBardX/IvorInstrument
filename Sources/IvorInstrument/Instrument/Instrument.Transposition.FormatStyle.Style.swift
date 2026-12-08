@@ -6,7 +6,7 @@ extension Instrument.Transposition.FormatStyle {
 
     /// The forms a transposition can be formatted in.
     public enum Style {
-        /// In words, such as “Down a major 2nd” or “Up an octave.”
+        /// The transposition in words, such as “Down a major 2nd” or “Up an octave.”
         case descriptive
 
         /// The interval with a sign for its direction, such as “−M2” or “+P8.”

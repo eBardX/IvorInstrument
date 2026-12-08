@@ -19,8 +19,7 @@ extension InstrumentFamilyTests {
                                                .keyboard,
                                                .pluckedString,
                                                .bowedString,
-                                               .voice,
-                                               .electronic])
+                                               .voice])
     }
 
     @Test

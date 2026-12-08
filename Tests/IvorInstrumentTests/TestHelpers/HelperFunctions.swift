@@ -44,6 +44,19 @@ internal func makeProgram(_ program: Int,
                                            bank: bank))
 }
 
+//
+// Ranges in the catalog's compact form: grades separated by `|`, spans by `,`.
+//
+internal func makeRanges(_ text: String) throws -> Instrument.Ranges {
+    let grades = try text.split(separator: "|").map { grade in
+        try grade.split(separator: ",").map { try span(String($0.filter { $0 != " " })) }
+    }
+
+    return try Instrument.Ranges(possible: grades.first ?? [],
+                                 professional: grades.count > 1 ? grades[1] : nil,
+                                 amateur: grades.count > 2 ? grades[2] : nil)
+}
+
 internal func makeTransposition(_ stringValue: String) throws -> Instrument.Transposition {
     try Instrument.Transposition(stringValue: stringValue)
 }
@@ -74,6 +87,10 @@ internal func positiveSeconds(_ numerator: Int,
                               _ denominator: Int = 1) -> PositiveDuration<WallDuration> {
     // swiftlint:disable:next force_unwrapping
     PositiveDuration(WallDuration(doubleValue: Double(numerator) / Double(denominator))!)!
+}
+
+internal func span(_ stringValue: String) throws -> Instrument.Ranges.Span {
+    try Instrument.Ranges.Span(stringValue: stringValue)
 }
 
 // The number of semitones from C0 to this pitch, for comparing pitches by how they sound.

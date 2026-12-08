@@ -22,34 +22,23 @@ extension InstrumentCatalogEntryBrassTests {
         let ids = InstrumentCatalog.Entry.brass.map(\.catalogID.stringValue)
 
         #expect(ids == ["horn-in-f",
-                        "horn-in-e-flat",
-                        "piccolo-trumpet-in-b-flat",
-                        "trumpet-in-d",
                         "trumpet-in-c",
                         "trumpet-in-b-flat",
-                        "cornet-in-b-flat",
-                        "flugelhorn",
-                        "mellophone",
-                        "wagner-tuba-in-b-flat",
-                        "wagner-tuba-in-f",
-                        "alto-trombone",
                         "trombone",
                         "bass-trombone",
-                        "euphonium",
-                        "baritone-horn",
                         "tuba"])
     }
 
     @Test
-    func wagnerTubaInF() throws {
-        let entry = InstrumentCatalog.Entry.wagnerTubaInF
+    func trumpetInC() throws {
+        let entry = InstrumentCatalog.Entry.trumpetInC
 
-        #expect(entry.catalogID == "wagner-tuba-in-f")
-        #expect(entry.name == "Wagner Tuba in F")
-        #expect(entry.shortName == "W. Tba.")
+        #expect(entry.catalogID == "trumpet-in-c")
+        #expect(entry.name == "Trumpet in C")
+        #expect(entry.shortName == "Tpt.")
         #expect(try entry.profile == Instrument.Profile(family: .brass,
-                                                        soundID: "brass.wagner-tuba",
-                                                        defaultProgram: makeProgram(61),
-                                                        transposition: makeTransposition("-P5")))
+                                                        soundID: "brass.trumpet.c",
+                                                        defaultProgram: makeProgram(57),
+                                                        ranges: makeRanges("F♯3...E6 | F♯3...C6 | F♯3...G5")))
     }
 }

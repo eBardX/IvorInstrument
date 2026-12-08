@@ -13,6 +13,12 @@ extension Instrument.Profile {
         /// The family the instrument belongs to.
         case family
 
+        /// Whether the instrument is a pedal harp.
+        case isPedalHarp
+
+        /// The written pitches the instrument can play.
+        case ranges
+
         /// The MusicXML standard sound the instrument corresponds to.
         case soundID
 

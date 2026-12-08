@@ -4,8 +4,8 @@ private import Foundation
 
 /// The built-in catalog of instrument definitions.
 ///
-/// The catalog holds common orchestral, band, keyboard, plucked-string, vocal, pitched-percussion
-/// and electronic instruments, each with a family, a MusicXML standard sound ID and a default
+/// The catalog holds common orchestral, band, keyboard, plucked-string, vocal and
+/// pitched-percussion instruments, each with a family, a MusicXML standard sound ID and a default
 /// General MIDI program. A work never refers to the catalog: it holds copies of the entries it
 /// uses (see ``Entry/instrument()``), so a later change to the catalog can’t quietly change a
 /// finished piece.
@@ -75,7 +75,7 @@ extension InstrumentCatalog {
     }
 
     /// Returns the catalog entries whose name or short name contains the given text, ignoring
-    /// case and diacritics, so that `"flugel"` finds “Flügelhorn.”
+    /// case and diacritics, so that `"célesta"` finds “Celesta.”
     ///
     /// - Parameter text:   The text to look for. Leading and trailing whitespace is ignored.
     ///

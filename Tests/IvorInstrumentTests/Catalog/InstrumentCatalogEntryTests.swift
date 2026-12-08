@@ -21,7 +21,8 @@ extension InstrumentCatalogEntryTests {
         #expect(try entry.profile == Instrument.Profile(family: .woodwind,
                                                         soundID: "wind.reed.clarinet.bflat",
                                                         defaultProgram: makeProgram(72),
-                                                        transposition: makeTransposition("-M2")))
+                                                        transposition: makeTransposition("-M2"),
+                                                        ranges: makeRanges("E3...C7 | E3...A6 | E3...C6")))
     }
 
     @Test
@@ -31,7 +32,7 @@ extension InstrumentCatalogEntryTests {
 
     @Test
     func instrument_copiesEntry() {
-        let entry = InstrumentCatalog.Entry.hornInEFlat
+        let entry = InstrumentCatalog.Entry.clarinetInA
         let copy = entry.instrument()
 
         #expect(copy.name == entry.name)

@@ -23,14 +23,10 @@ extension InstrumentCatalogEntryPercussionTests {
 
         #expect(ids == ["timpani",
                         "glockenspiel",
-                        "crotales",
                         "xylophone",
                         "marimba",
                         "vibraphone",
-                        "tubular-bells",
-                        "steel-drums",
-                        "cimbalom",
-                        "kalimba"])
+                        "tubular-bells"])
     }
 
     @Test
@@ -42,6 +38,7 @@ extension InstrumentCatalogEntryPercussionTests {
         #expect(entry.shortName == "T. Bells")
         #expect(try entry.profile == Instrument.Profile(family: .percussion,
                                                         soundID: "pitched-percussion.tubular-bells",
-                                                        defaultProgram: makeProgram(15)))
+                                                        defaultProgram: makeProgram(15),
+                                                        ranges: makeRanges("C4...F5")))
     }
 }

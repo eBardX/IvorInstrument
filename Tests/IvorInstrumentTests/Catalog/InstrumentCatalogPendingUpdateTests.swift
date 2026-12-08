@@ -2,6 +2,7 @@
 
 @testable import IvorInstrument
 import Testing
+import XestiTools
 
 struct InstrumentCatalogPendingUpdateTests {
 }
@@ -26,6 +27,27 @@ extension InstrumentCatalogPendingUpdateTests {
                                                                  #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: true)))]
 
         #expect(updates.count == 2)
+    }
+
+    @Test
+    func properties_copyWithoutRanges() throws {
+        var old = InstrumentCatalog.Entry.harp.profile
+
+        old.ranges = nil
+        old.isPedalHarp = false
+
+        var copy = try makeInstrument("Harp",
+                                      shortName: "Hp.",
+                                      profile: old)
+
+        copy.origin = Instrument.Origin(catalogID: "harp",
+                                        snapshot: old)
+
+        let update = try #require(InstrumentCatalog.pendingUpdate(for: copy))
+
+        #expect(update.entry == .harp)
+        #expect(update.changedFields == [.ranges, .isPedalHarp])
+        #expect(!update.isEdited)
     }
 
     @Test

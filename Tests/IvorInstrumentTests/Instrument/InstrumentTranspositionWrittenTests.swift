@@ -104,7 +104,7 @@ extension InstrumentTranspositionWrittenTests {
         let accidentals: [Pitch.Accidental] = [.flat, .natural, .sharp]
         var collisions = 0
 
-        #expect(transpositions.count == 14)
+        #expect(transpositions.count == 10)
 
         for transposition in transpositions {
             for fifths in -7...7 {

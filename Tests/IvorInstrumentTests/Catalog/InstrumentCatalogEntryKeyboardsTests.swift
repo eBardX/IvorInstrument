@@ -11,15 +11,17 @@ struct InstrumentCatalogEntryKeyboardsTests {
 
 extension InstrumentCatalogEntryKeyboardsTests {
     @Test
-    func electricPiano() throws {
-        let entry = InstrumentCatalog.Entry.electricPiano
+    func celesta() throws {
+        let entry = InstrumentCatalog.Entry.celesta
 
-        #expect(entry.catalogID == "electric-piano")
-        #expect(entry.name == "Electric Piano")
-        #expect(entry.shortName == "E. Pno.")
+        #expect(entry.catalogID == "celesta")
+        #expect(entry.name == "Celesta")
+        #expect(entry.shortName == "Cel.")
         #expect(try entry.profile == Instrument.Profile(family: .keyboard,
-                                                        soundID: "keyboard.piano.electric",
-                                                        defaultProgram: makeProgram(5)))
+                                                        soundID: "keyboard.celesta",
+                                                        defaultProgram: makeProgram(9),
+                                                        transposition: makeTransposition("+P8"),
+                                                        ranges: makeRanges("C3...C7")))
     }
 
     @Test
@@ -34,15 +36,7 @@ extension InstrumentCatalogEntryKeyboardsTests {
         let ids = InstrumentCatalog.Entry.keyboards.map(\.catalogID.stringValue)
 
         #expect(ids == ["piano",
-                        "fortepiano",
-                        "harpsichord",
-                        "clavichord",
                         "celesta",
-                        "organ",
-                        "harmonium",
-                        "electric-piano",
-                        "electric-organ",
-                        "accordion",
-                        "bandoneon"])
+                        "organ"])
     }
 }

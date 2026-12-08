@@ -10,10 +10,11 @@ Musical instrument definitions.
 
 The IvorInstrument framework describes the instruments a piece of music is written for:
 what each one is called, which family it belongs to, the MusicXML standard sound it
-corresponds to, the General MIDI program it sounds as by default, and, for a transposing
-instrument, the interval it sounds from its written pitch. A built-in catalog
-holds definitions of common orchestral, band, keyboard, plucked-string, vocal,
-pitched-percussion and electronic instruments, ready to be copied into a work.
+corresponds to, the General MIDI program it sounds as by default, for a transposing
+instrument the interval it sounds from its written pitch, the pitches it can play, and
+whether it’s a pedal harp. A built-in catalog
+holds definitions of common orchestral, band, keyboard, plucked-string, vocal and
+pitched-percussion instruments, ready to be copied into a work.
 
 It also holds the value types that describe a pedal harp: its strings, pedal settings,
 muffles, and the thresholds used to check pedaling.
@@ -60,6 +61,39 @@ clarinet.writtenPitch(forConcert: "B4", concertKey: bMajor)   // D♭5
 clarinet.semitones                                            // -2
 ```
 
+## Ranges
+
+An instrument’s ``Instrument/Ranges`` are the written pitches it can play, in three grades
+(``Instrument/Grade``): what it can play at all (possible), what a professional player can be
+expected to play, and what an amateur can. A work or part targets professional or amateur
+players (``Instrument/TargetGrade``); the possible range is always checked.
+
+- Each grade is a list of ``Instrument/Ranges/Span``s, each from a lowest to a highest
+  pitch, both included. A grade’s spans are in ascending order with at least one semitone
+  missing between each and the next, such as a trombone’s pedal tones, E1–B♭1, below its
+  main range from C2. A span can be a single pitch.
+- The possible range is required. A professional or amateur range that isn’t given is the
+  same as the next wider grade (``Instrument/Ranges/spans(for:)``), and each grade given lies
+  within the next wider one.
+- Pitches are compared by their height in 12-tone equal temperament, so B♯3 and C4 are the
+  same height, and a span’s ends at the same height must be spelled the same.
+- Ranges are written pitch, as the player reads them. A transposing instrument’s sounding
+  ranges are its written ranges moved by its transposition
+  (``Instrument/Ranges/sounding(through:)``), and
+  ``Instrument/Ranges/written(fromSounding:)`` moves them back.
+
+```swift
+let clarinet = InstrumentCatalog.Entry.clarinetInBFlat.profile
+let ranges = clarinet.ranges!
+
+ranges.formatted(.professional)                                 // "E3–A6"
+ranges.sounding(through: clarinet.transposition)!.formatted()   // "D3–B♭6"
+```
+
+A span’s string value is its two pitches joined by `...`, such as `"E3...C7"`, or a
+single pitch alone, such as `"B♭1"`; ranges are encoded as a span list for each grade
+given.
+
 ### Matching imported instruments
 
 ``InstrumentCatalog/match(name:soundID:transposition:)`` finds the entry an imported
@@ -86,6 +120,13 @@ stops reporting the change.
 - ``Instrument/DefaultProgram``
 - ``Instrument/SoundID``
 - ``Instrument/Transposition``
+
+### Ranges
+
+- ``Instrument/Ranges``
+- ``Instrument/Ranges/Span``
+- ``Instrument/Grade``
+- ``Instrument/TargetGrade``
 
 ### The catalog
 

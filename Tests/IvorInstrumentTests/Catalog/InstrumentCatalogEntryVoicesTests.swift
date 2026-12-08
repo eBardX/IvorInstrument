@@ -11,15 +11,17 @@ struct InstrumentCatalogEntryVoicesTests {
 
 extension InstrumentCatalogEntryVoicesTests {
     @Test
-    func treble() throws {
-        let entry = InstrumentCatalog.Entry.treble
+    func tenor() throws {
+        let entry = InstrumentCatalog.Entry.tenor
 
-        #expect(entry.catalogID == "treble")
-        #expect(entry.name == "Treble")
-        #expect(entry.shortName == "Tr.")
+        #expect(entry.catalogID == "tenor")
+        #expect(entry.name == "Tenor")
+        #expect(entry.shortName == "T.")
         #expect(try entry.profile == Instrument.Profile(family: .voice,
-                                                        soundID: "voice.child",
-                                                        defaultProgram: makeProgram(54)))
+                                                        soundID: "voice.tenor",
+                                                        defaultProgram: makeProgram(54),
+                                                        transposition: makeTransposition("-P8"),
+                                                        ranges: makeRanges("B♭3...D6 | C4...C6 | D4...G5")))
     }
 
     @Test
@@ -36,10 +38,8 @@ extension InstrumentCatalogEntryVoicesTests {
         #expect(ids == ["soprano",
                         "mezzo-soprano",
                         "alto",
-                        "countertenor",
                         "tenor",
                         "baritone",
-                        "bass",
-                        "treble"])
+                        "bass"])
     }
 }

@@ -43,6 +43,8 @@ extension InstrumentCatalog {
                       soundID: String,
                       program: Int,
                       transposition: String? = nil,
+                      ranges: String? = nil,
+                      isPedalHarp: Bool = false,
                       isPrimary: Bool = false) {
             // swiftlint:disable force_try force_unwrapping
             self.catalogID = Instrument.CatalogID(stringValue: catalogID)!
@@ -51,7 +53,9 @@ extension InstrumentCatalog {
             self.profile = Instrument.Profile(family: family,
                                               soundID: Instrument.SoundID(stringValue: soundID)!,
                                               defaultProgram: Instrument.DefaultProgram(program: program)!,
-                                              transposition: transposition.map { try! Instrument.Transposition(stringValue: $0) })
+                                              transposition: transposition.map { try! Instrument.Transposition(stringValue: $0) },
+                                              ranges: ranges.map { try! Self._parseRanges($0) },
+                                              isPedalHarp: isPedalHarp)
             self.shortName = shortName
             // swiftlint:enable force_try force_unwrapping
         }
@@ -88,9 +92,6 @@ extension InstrumentCatalog.Entry {
         case .brass:
             brass
 
-        case .electronic:
-            electronic
-
         case .keyboard:
             keyboards
 
@@ -106,6 +107,31 @@ extension InstrumentCatalog.Entry {
         case .woodwind:
             woodwinds
         }
+    }
+
+    // MARK: Private Type Methods
+
+    //
+    // Ranges in the catalog's compact form: the possible, professional and amateur spans,
+    // with `|` between grades and `,` between spans, such as "E3...C7 | E3...A6 | E3...C6".
+    // A grade left out (fewer `|`) falls back to the next wider one.
+    //
+    private static func _parseRanges(_ text: String) throws(Instrument.Ranges.ValidationError) -> Instrument.Ranges {
+        var grades: [[Instrument.Ranges.Span]] = []
+
+        for gradeText in text.split(separator: "|") {
+            var spans: [Instrument.Ranges.Span] = []
+
+            for spanText in gradeText.split(separator: ",") {
+                try spans.append(Instrument.Ranges.Span(stringValue: String(spanText.filter { $0 != " " })))
+            }
+
+            grades.append(spans)
+        }
+
+        return try Instrument.Ranges(possible: grades.first ?? [],
+                                     professional: grades.count > 1 ? grades[1] : nil,
+                                     amateur: grades.count > 2 ? grades[2] : nil)
     }
 }
 

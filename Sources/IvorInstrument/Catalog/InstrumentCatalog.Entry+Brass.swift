@@ -4,64 +4,14 @@ extension InstrumentCatalog.Entry {
 
     // MARK: Public Type Properties
 
-    /// Alto Trombone (`alto-trombone`), sounding as General MIDI program 58 (Trombone) by default.
-    public static let altoTrombone = Self(catalogID: "alto-trombone",
-                                          name: "Alto Trombone",
-                                          shortName: "A. Tbn.",
-                                          family: .brass,
-                                          soundID: "brass.trombone.alto",
-                                          program: 58)
-
-    /// Baritone Horn (`baritone-horn`), sounding as General MIDI program 59 (Tuba) by default.
-    public static let baritoneHorn = Self(catalogID: "baritone-horn",
-                                          name: "Baritone Horn",
-                                          shortName: "Bar. Hn.",
-                                          family: .brass,
-                                          soundID: "brass.baritone-horn",
-                                          program: 59)
-
     /// Bass Trombone (`bass-trombone`), sounding as General MIDI program 58 (Trombone) by default.
     public static let bassTrombone = Self(catalogID: "bass-trombone",
                                           name: "Bass Trombone",
                                           shortName: "B. Tbn.",
                                           family: .brass,
                                           soundID: "brass.trombone.bass",
-                                          program: 58)
-
-    /// Cornet in B♭ (`cornet-in-b-flat`), sounding as General MIDI program 57 (Trumpet) by default.
-    public static let cornetInBFlat = Self(catalogID: "cornet-in-b-flat",
-                                           name: "Cornet in B♭",
-                                           shortName: "Cnt.",
-                                           family: .brass,
-                                           soundID: "brass.cornet",
-                                           program: 57,
-                                           transposition: "-M2")
-
-    /// Euphonium (`euphonium`), sounding as General MIDI program 59 (Tuba) by default.
-    public static let euphonium = Self(catalogID: "euphonium",
-                                       name: "Euphonium",
-                                       shortName: "Euph.",
-                                       family: .brass,
-                                       soundID: "brass.euphonium",
-                                       program: 59)
-
-    /// Flügelhorn (`flugelhorn`), sounding as General MIDI program 57 (Trumpet) by default.
-    public static let flugelhorn = Self(catalogID: "flugelhorn",
-                                        name: "Flügelhorn",
-                                        shortName: "Flghn.",
-                                        family: .brass,
-                                        soundID: "brass.flugelhorn",
-                                        program: 57,
-                                        transposition: "-M2")
-
-    /// Horn in E♭ (`horn-in-e-flat`), sounding as General MIDI program 61 (French Horn) by default.
-    public static let hornInEFlat = Self(catalogID: "horn-in-e-flat",
-                                         name: "Horn in E♭",
-                                         shortName: "Hn.",
-                                         family: .brass,
-                                         soundID: "brass.french-horn",
-                                         program: 61,
-                                         transposition: "-M6")
+                                          program: 58,
+                                          ranges: "C1...C5 | B♭1...G4 | C2...F4")
 
     /// Horn in F (`horn-in-f`), sounding as General MIDI program 61 (French Horn) by default.
     public static let hornInF = Self(catalogID: "horn-in-f",
@@ -71,25 +21,8 @@ extension InstrumentCatalog.Entry {
                                      soundID: "brass.french-horn",
                                      program: 61,
                                      transposition: "-P5",
+                                     ranges: "F♯2...C6 | C3...A5 | G3...F5",
                                      isPrimary: true)
-
-    /// Mellophone (`mellophone`), sounding as General MIDI program 61 (French Horn) by default.
-    public static let mellophone = Self(catalogID: "mellophone",
-                                        name: "Mellophone",
-                                        shortName: "Mell.",
-                                        family: .brass,
-                                        soundID: "brass.mellophone",
-                                        program: 61,
-                                        transposition: "-P5")
-
-    /// Piccolo Trumpet in B♭ (`piccolo-trumpet-in-b-flat`), sounding as General MIDI program 57 (Trumpet) by default.
-    public static let piccoloTrumpetInBFlat = Self(catalogID: "piccolo-trumpet-in-b-flat",
-                                                   name: "Piccolo Trumpet in B♭",
-                                                   shortName: "Picc. Tpt.",
-                                                   family: .brass,
-                                                   soundID: "brass.trumpet.piccolo",
-                                                   program: 57,
-                                                   transposition: "+m7")
 
     /// Trombone (`trombone`), sounding as General MIDI program 58 (Trombone) by default.
     public static let trombone = Self(catalogID: "trombone",
@@ -97,7 +30,8 @@ extension InstrumentCatalog.Entry {
                                       shortName: "Tbn.",
                                       family: .brass,
                                       soundID: "brass.trombone.tenor",
-                                      program: 58)
+                                      program: 58,
+                                      ranges: "E1...B♭1, C2...F5 | E2...D5 | F2...B♭4")
 
     /// Trumpet in B♭ (`trumpet-in-b-flat`), sounding as General MIDI program 57 (Trumpet) by default.
     public static let trumpetInBFlat = Self(catalogID: "trumpet-in-b-flat",
@@ -107,6 +41,7 @@ extension InstrumentCatalog.Entry {
                                             soundID: "brass.trumpet.bflat",
                                             program: 57,
                                             transposition: "-M2",
+                                            ranges: "F♯3...F6 | F♯3...C6 | F♯3...G5",
                                             isPrimary: true)
 
     /// Trumpet in C (`trumpet-in-c`), sounding as General MIDI program 57 (Trumpet) by default.
@@ -115,16 +50,8 @@ extension InstrumentCatalog.Entry {
                                         shortName: "Tpt.",
                                         family: .brass,
                                         soundID: "brass.trumpet.c",
-                                        program: 57)
-
-    /// Trumpet in D (`trumpet-in-d`), sounding as General MIDI program 57 (Trumpet) by default.
-    public static let trumpetInD = Self(catalogID: "trumpet-in-d",
-                                        name: "Trumpet in D",
-                                        shortName: "Tpt.",
-                                        family: .brass,
-                                        soundID: "brass.trumpet.d",
                                         program: 57,
-                                        transposition: "+M2")
+                                        ranges: "F♯3...E6 | F♯3...C6 | F♯3...G5")
 
     /// Tuba (`tuba`), sounding as General MIDI program 59 (Tuba) by default.
     public static let tuba = Self(catalogID: "tuba",
@@ -132,26 +59,8 @@ extension InstrumentCatalog.Entry {
                                   shortName: "Tba.",
                                   family: .brass,
                                   soundID: "brass.tuba",
-                                  program: 59)
-
-    /// Wagner Tuba in B♭ (`wagner-tuba-in-b-flat`), sounding as General MIDI program 61 (French Horn) by default.
-    public static let wagnerTubaInBFlat = Self(catalogID: "wagner-tuba-in-b-flat",
-                                               name: "Wagner Tuba in B♭",
-                                               shortName: "W. Tba.",
-                                               family: .brass,
-                                               soundID: "brass.wagner-tuba",
-                                               program: 61,
-                                               transposition: "-M2",
-                                               isPrimary: true)
-
-    /// Wagner Tuba in F (`wagner-tuba-in-f`), sounding as General MIDI program 61 (French Horn) by default.
-    public static let wagnerTubaInF = Self(catalogID: "wagner-tuba-in-f",
-                                           name: "Wagner Tuba in F",
-                                           shortName: "W. Tba.",
-                                           family: .brass,
-                                           soundID: "brass.wagner-tuba",
-                                           program: 61,
-                                           transposition: "-P5")
+                                  program: 59,
+                                  ranges: "D1...G4 | E1...F4 | G1...C4")
 
     // MARK: Internal Type Properties
 
@@ -159,20 +68,9 @@ extension InstrumentCatalog.Entry {
     // In score order.
     //
     internal static let brass: [Self] = [hornInF,
-                                         hornInEFlat,
-                                         piccoloTrumpetInBFlat,
-                                         trumpetInD,
                                          trumpetInC,
                                          trumpetInBFlat,
-                                         cornetInBFlat,
-                                         flugelhorn,
-                                         mellophone,
-                                         wagnerTubaInBFlat,
-                                         wagnerTubaInF,
-                                         altoTrombone,
                                          trombone,
                                          bassTrombone,
-                                         euphonium,
-                                         baritoneHorn,
                                          tuba]
 }
