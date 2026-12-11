@@ -23,6 +23,9 @@ extension InstrumentCatalog.Entry {
                                       ranges: "F2...A4 | A2...G4 | A2...E4")
 
     /// Bass (`bass`), sounding as General MIDI program 54 (Voice Oohs) by default.
+    ///
+    /// The professional range’s bottom, E2, is deliberate, though it flags the D2s in Bach’s
+    /// chorales.
     public static let bass = Self(catalogID: "bass",
                                   name: "Bass",
                                   shortName: "B.",

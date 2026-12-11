@@ -15,6 +15,8 @@ extension InstrumentCatalog.Entry {
                                      ranges: "C3...C7")
 
     /// Organ (`organ`), sounding as General MIDI program 20 (Church Organ) by default.
+    ///
+    /// The range is that of the manuals at 8′ pitch; the pedals’ written range lies within it.
     public static let organ = Self(catalogID: "organ",
                                    name: "Organ",
                                    shortName: "Org.",

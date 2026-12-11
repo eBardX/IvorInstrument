@@ -94,6 +94,8 @@ A span’s string value is its two pitches joined by `...`, such as `"E3...C7"`,
 single pitch alone, such as `"B♭1"`; ranges are encoded as a span list for each grade
 given.
 
+## The catalog
+
 ### Matching imported instruments
 
 ``InstrumentCatalog/match(name:soundID:transposition:)`` finds the entry an imported

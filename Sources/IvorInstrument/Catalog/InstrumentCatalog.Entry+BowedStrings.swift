@@ -5,6 +5,8 @@ extension InstrumentCatalog.Entry {
     // MARK: Public Type Properties
 
     /// Cello (`cello`), sounding as General MIDI program 43 (Cello) by default.
+    ///
+    /// The possible range’s top, C6, is deliberate, though it flags notes in Beethoven’s op. 133.
     public static let cello = Self(catalogID: "cello",
                                    name: "Cello",
                                    shortName: "Vc.",
@@ -34,6 +36,8 @@ extension InstrumentCatalog.Entry {
                                    ranges: "C3...A6 | C3...E6 | C3...G5")
 
     /// Violin (`violin`), sounding as General MIDI program 41 (Violin) by default.
+    ///
+    /// Above E7 the possible range is mostly harmonics.
     public static let violin = Self(catalogID: "violin",
                                     name: "Violin",
                                     shortName: "Vln.",

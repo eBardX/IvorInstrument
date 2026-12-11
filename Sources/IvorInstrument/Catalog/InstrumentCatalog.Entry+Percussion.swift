@@ -15,6 +15,8 @@ extension InstrumentCatalog.Entry {
                                           ranges: "G3...C6")
 
     /// Marimba (`marimba`), sounding as General MIDI program 13 (Marimba) by default.
+    ///
+    /// The range is that of a five-octave instrument; many school instruments start at A2.
     public static let marimba = Self(catalogID: "marimba",
                                      name: "Marimba",
                                      shortName: "Mar.",
@@ -24,6 +26,8 @@ extension InstrumentCatalog.Entry {
                                      ranges: "C2...C7")
 
     /// Timpani (`timpani`), sounding as General MIDI program 48 (Timpani) by default.
+    ///
+    /// The ranges are for a standard set of four drums, with a piccolo drum for the extremes.
     public static let timpani = Self(catalogID: "timpani",
                                      name: "Timpani",
                                      shortName: "Timp.",
@@ -51,6 +55,8 @@ extension InstrumentCatalog.Entry {
                                         ranges: "F3...F6")
 
     /// Xylophone (`xylophone`), sounding as General MIDI program 14 (Xylophone) by default.
+    ///
+    /// The range is that of a 3½-octave instrument.
     public static let xylophone = Self(catalogID: "xylophone",
                                        name: "Xylophone",
                                        shortName: "Xyl.",

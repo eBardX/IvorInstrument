@@ -8,18 +8,22 @@ extension Instrument {
     /// or an amateur player can be expected to play.
     ///
     /// The grades nest: an amateur range lies within the professional range, which lies
-    /// within the possible range (see ``Instrument/Ranges``).
+    /// within the possible range (see ``Instrument/Ranges``). A particular player’s range is
+    /// expressed by narrowing a grade in a copy of the instrument, not by adding grades.
     ///
     /// `allCases` lists the grades from the widest to the narrowest.
     public enum Grade: String {
 
-        /// What an amateur player can be expected to play.
+        /// What a capable amateur plays reliably.
         case amateur
 
-        /// What the instrument can play at all.
+        /// Everything the instrument can produce at all, in the hands of the right player,
+        /// including specialist notes, extremes with limits (only loud, only soft or poorly in
+        /// tune) and notes needing special technique.
         case possible
 
-        /// What a professional player can be expected to play.
+        /// What any competent professional plays reliably in ordinary writing, with good tone
+        /// and intonation, at a range of dynamics and without special preparation.
         case professional
     }
 }

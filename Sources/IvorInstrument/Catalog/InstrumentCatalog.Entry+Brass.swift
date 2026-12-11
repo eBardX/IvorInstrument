@@ -14,6 +14,8 @@ extension InstrumentCatalog.Entry {
                                           ranges: "C1...C5 | B♭1...G4 | C2...F4")
 
     /// Horn in F (`horn-in-f`), sounding as General MIDI program 61 (French Horn) by default.
+    ///
+    /// The ranges are in treble-clef written pitch throughout.
     public static let hornInF = Self(catalogID: "horn-in-f",
                                      name: "Horn in F",
                                      shortName: "Hn.",
@@ -25,6 +27,8 @@ extension InstrumentCatalog.Entry {
                                      isPrimary: true)
 
     /// Trombone (`trombone`), sounding as General MIDI program 58 (Trombone) by default.
+    ///
+    /// The possible range has pedal tones below a gap at B1. C2 to E♭2 need the F attachment.
     public static let trombone = Self(catalogID: "trombone",
                                       name: "Trombone",
                                       shortName: "Tbn.",
@@ -34,6 +38,8 @@ extension InstrumentCatalog.Entry {
                                       ranges: "E1...B♭1, C2...F5 | E2...D5 | F2...B♭4")
 
     /// Trumpet in B♭ (`trumpet-in-b-flat`), sounding as General MIDI program 57 (Trumpet) by default.
+    ///
+    /// Above written C6 is lead-trumpet territory.
     public static let trumpetInBFlat = Self(catalogID: "trumpet-in-b-flat",
                                             name: "Trumpet in B♭",
                                             shortName: "Tpt.",

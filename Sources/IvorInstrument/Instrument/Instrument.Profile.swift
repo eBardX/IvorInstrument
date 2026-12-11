@@ -31,14 +31,18 @@ extension Instrument {
         ///                             for no range. Defaults to `nil`.
         /// - Parameter isPedalHarp:    Whether the instrument is a pedal harp. Defaults to
         ///                             `false`.
+        /// - Parameter harpPedalRules: The thresholds a pedal harp’s pedaling is checked
+        ///                             against, or `nil` for the defaults. Defaults to `nil`.
         public init(family: Family? = nil,
                     soundID: SoundID? = nil,
                     defaultProgram: DefaultProgram? = nil,
                     transposition: Transposition? = nil,
                     ranges: Ranges? = nil,
-                    isPedalHarp: Bool = false) {
+                    isPedalHarp: Bool = false,
+                    harpPedalRules: HarpPedalRules? = nil) {
             self.defaultProgram = defaultProgram
             self.family = family
+            self.harpPedalRules = harpPedalRules
             self.isPedalHarp = isPedalHarp
             self.ranges = ranges
             self.soundID = soundID
@@ -53,6 +57,11 @@ extension Instrument {
 
         /// The family the instrument belongs to, or `nil` for none.
         public var family: Family?
+
+        /// The thresholds a pedal harp’s pedaling is checked against and the pedaler weighs, or
+        /// `nil` for the defaults (see ``HarpPedalRules``). Harps differ: a smaller pedal harp,
+        /// say, or one with a different wire register. Only a pedal harp’s rules are consulted.
+        public var harpPedalRules: HarpPedalRules?
 
         /// A Boolean value indicating whether the instrument is a pedal harp, whose strings are
         /// set by pedals (see ``HarpPedals``).
@@ -86,6 +95,7 @@ extension Instrument.Profile {
             && transposition == nil
             && ranges == nil
             && !isPedalHarp
+            && harpPedalRules == nil
     }
 
     // MARK: Public Instance Methods
@@ -122,6 +132,10 @@ extension Instrument.Profile {
             fields.insert(.isPedalHarp)
         }
 
+        if harpPedalRules != other.harpPedalRules {
+            fields.insert(.harpPedalRules)
+        }
+
         return fields
     }
 }
@@ -151,7 +165,9 @@ extension Instrument.Profile: Codable {
                       ranges: container.decodeIfPresent(Instrument.Ranges.self,
                                                         forKey: .ranges),
                       isPedalHarp: container.decodeIfPresent(Bool.self,
-                                                             forKey: .isPedalHarp) ?? false)
+                                                             forKey: .isPedalHarp) ?? false,
+                      harpPedalRules: container.decodeIfPresent(HarpPedalRules.self,
+                                                                forKey: .harpPedalRules))
     }
 
     // MARK: Public Instance Methods
@@ -186,6 +202,9 @@ extension Instrument.Profile: Codable {
             try container.encode(isPedalHarp,
                                  forKey: .isPedalHarp)
         }
+
+        try container.encodeIfPresent(harpPedalRules,
+                                      forKey: .harpPedalRules)
     }
 
     // MARK: Private Nested Types
@@ -193,6 +212,7 @@ extension Instrument.Profile: Codable {
     private enum CodingKeys: String, CodingKey {
         case defaultProgram
         case family
+        case harpPedalRules
         case isPedalHarp
         case ranges
         case soundID

@@ -9,6 +9,12 @@ private import Foundation
 /// General MIDI program. A work never refers to the catalog: it holds copies of the entries it
 /// uses (see ``Entry/instrument()``), so a later change to the catalog can’t quietly change a
 /// finished piece.
+///
+/// Every entry has ranges, in written pitch with C4 as middle C. They follow standard
+/// orchestration and voice references, which disagree at the edges, especially for amateurs.
+/// A grade an entry leaves out falls back to the next wider one, and the fixed-pitch percussion,
+/// keyboard and harp entries give only the possible range, since their bars, keys or strings are
+/// the limit (see ``Instrument/Grade``).
 public enum InstrumentCatalog {
 }
 

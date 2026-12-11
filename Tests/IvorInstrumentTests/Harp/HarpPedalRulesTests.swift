@@ -12,8 +12,24 @@ struct HarpPedalRulesTests {
 
 extension HarpPedalRulesTests {
     @Test
+    func codingRoundTrip() throws {
+        let rules = HarpPedalRules(changeTime: positiveSeconds(4),
+                                   samePedalTime: positiveSeconds(1, 2),
+                                   gutRingTime: positiveSeconds(2),
+                                   wireRingTime: positiveSeconds(8),
+                                   wireStringTop: .c3)
+
+        #expect(try IvorInstrumentTests.codingRoundTrip(rules) == rules)
+    }
+
+    @Test
     func defaultChangeTime() {
         #expect(HarpPedalRules.defaultChangeTime == positiveSeconds(3))
+    }
+
+    @Test
+    func defaultGutRingTime() {
+        #expect(HarpPedalRules.defaultGutRingTime == positiveSeconds(4))
     }
 
     @Test
@@ -39,6 +55,13 @@ extension HarpPedalRulesTests {
     }
 
     @Test
+    func hashable() {
+        let rules: Set = [HarpPedalRules(), HarpPedalRules(), HarpPedalRules(wireStringTop: .c3)]
+
+        #expect(rules.count == 2)
+    }
+
+    @Test
     func inequality() {
         #expect(HarpPedalRules() != HarpPedalRules(changeTime: positiveSeconds(2)))
     }
@@ -47,11 +70,13 @@ extension HarpPedalRulesTests {
     func init_customValues() {
         let rules = HarpPedalRules(changeTime: positiveSeconds(4),
                                    samePedalTime: positiveSeconds(1, 2),
+                                   gutRingTime: positiveSeconds(2),
                                    wireRingTime: positiveSeconds(8),
                                    wireStringTop: .c3)
 
         #expect(rules.changeTime == positiveSeconds(4))
         #expect(rules.samePedalTime == positiveSeconds(1, 2))
+        #expect(rules.gutRingTime == positiveSeconds(2))
         #expect(rules.wireRingTime == positiveSeconds(8))
         #expect(rules.wireStringTop == .c3)
     }
@@ -62,6 +87,7 @@ extension HarpPedalRulesTests {
 
         #expect(rules.changeTime == HarpPedalRules.defaultChangeTime)
         #expect(rules.samePedalTime == HarpPedalRules.defaultSamePedalTime)
+        #expect(rules.gutRingTime == HarpPedalRules.defaultGutRingTime)
         #expect(rules.wireRingTime == HarpPedalRules.defaultWireRingTime)
         #expect(rules.wireStringTop == HarpPedalRules.defaultWireStringTop)
     }

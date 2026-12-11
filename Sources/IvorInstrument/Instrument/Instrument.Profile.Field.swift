@@ -13,6 +13,9 @@ extension Instrument.Profile {
         /// The family the instrument belongs to.
         case family
 
+        /// The thresholds a pedal harp’s pedaling is checked against.
+        case harpPedalRules
+
         /// Whether the instrument is a pedal harp.
         case isPedalHarp
 

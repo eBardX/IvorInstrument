@@ -101,8 +101,8 @@ internal func semitones(_ pitch: Pitch) -> Int {
 }
 
 //
-// A copy of the clarinet in B♭ made before it had a transposition, as stage 1's catalog
-// gave it; edited, if asked, by a changed program.
+// A copy of the clarinet in B♭ made before the catalog entry had a transposition; edited,
+// if asked, by a changed program.
 //
 internal func staleCopy(edited: Bool) throws -> Instrument {
     var old = InstrumentCatalog.Entry.clarinetInBFlat.profile

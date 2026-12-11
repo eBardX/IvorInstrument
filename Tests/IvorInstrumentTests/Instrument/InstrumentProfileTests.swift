@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import IvorInstrument
+import IvorTuning
 import Testing
 import XestiTools
 
@@ -16,6 +17,18 @@ extension InstrumentProfileTests {
         let profile = try Instrument.Profile(family: .brass,
                                              soundID: "brass.french-horn",
                                              defaultProgram: makeProgram(61, bank: 3))
+
+        #expect(try codingRoundTrip(profile) == profile)
+    }
+
+    @Test
+    func codingRoundTrip_withHarpPedalRules() throws {
+        let profile = Instrument.Profile(family: .pluckedString,
+                                         isPedalHarp: true,
+                                         harpPedalRules: HarpPedalRules(changeTime: positiveSeconds(4),
+                                                                        samePedalTime: positiveSeconds(1, 2),
+                                                                        wireRingTime: positiveSeconds(8),
+                                                                        wireStringTop: .c3))
 
         #expect(try codingRoundTrip(profile) == profile)
     }
@@ -68,6 +81,7 @@ extension InstrumentProfileTests {
 
         #expect(profile.ranges == nil)
         #expect(!profile.isPedalHarp)
+        #expect(profile.harpPedalRules == nil)
     }
 
     @Test
@@ -84,7 +98,8 @@ extension InstrumentProfileTests {
                                           defaultProgram: makeProgram(61),
                                           transposition: makeTransposition("-P5"),
                                           ranges: makeRanges("F♯2...C6"),
-                                          isPedalHarp: true)
+                                          isPedalHarp: true,
+                                          harpPedalRules: HarpPedalRules(changeTime: positiveSeconds(4)))
 
         var other = base
 
@@ -100,6 +115,11 @@ extension InstrumentProfileTests {
         other.isPedalHarp = false
 
         #expect(base.differingFields(from: other) == [.ranges, .isPedalHarp])
+
+        other = base
+        other.harpPedalRules = nil
+
+        #expect(base.differingFields(from: other) == [.harpPedalRules])
 
         #expect(base.differingFields(from: Instrument.Profile()) == Set(Instrument.Profile.Field.allCases))
     }
@@ -119,11 +139,28 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func encode_harpPedalRulesNilLeftOut() throws {
+        let profile = Instrument.Profile(isPedalHarp: true)
+
+        #expect(try encodedJSON(profile) == #"{"isPedalHarp":true}"#)
+    }
+
+    @Test
     func encode_pedalHarpFalseLeftOut() throws {
         let profile = try Instrument.Profile(family: .pluckedString,
                                              ranges: makeRanges("E3...B5"))
 
         #expect(try encodedJSON(profile) == #"{"family":"pluckedString","ranges":{"possible":["E3...B5"]}}"#)
+    }
+
+    @Test
+    func encode_withHarpPedalRules() throws {
+        let profile = Instrument.Profile(isPedalHarp: true,
+                                         harpPedalRules: HarpPedalRules(wireStringTop: .c3))
+        let rules = #"{"changeTime":3000000,"gutRingTime":4000000,"samePedalTime":1000000,"wireRingTime":11000000,"wireStringTop":"C♮3"}"#
+        let json = #"{"harpPedalRules":"# + rules + #","isPedalHarp":true}"#
+
+        #expect(try encodedJSON(profile) == json)
     }
 
     @Test
@@ -190,5 +227,6 @@ extension InstrumentProfileTests {
         #expect(try !Instrument.Profile(transposition: makeTransposition("+P8")).isEmpty)
         #expect(try !Instrument.Profile(ranges: makeRanges("A0...C8")).isEmpty)
         #expect(!Instrument.Profile(isPedalHarp: true).isEmpty)
+        #expect(!Instrument.Profile(harpPedalRules: HarpPedalRules()).isEmpty)
     }
 }

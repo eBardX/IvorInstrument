@@ -84,7 +84,8 @@ extension HarpMuffleTests {
                       ("C2–G♯2", .accidental("G♯2")),
                       ("dolce", .unknownToken("dolce")),
                       ("C2–", .unknownToken("")),
-                      ("C2–G2–A2", .unknownToken("G2–A2"))])
+                      ("C2–G2–A2", .unknownToken("G2–A2")),
+                      ("-C2", .unknownToken("-C2"))])
     func initParsing_throws(text: String,
                             error: HarpMuffle.ParseError) {
         #expect(throws: error) { try HarpMuffle(parsing: text) }
@@ -102,6 +103,7 @@ extension HarpMuffleTests {
         #expect(HarpMuffle.all.mappingStrings(none) == .all)
         #expect(HarpMuffle.bassWire.mappingStrings(none) == .bassWire)
         #expect(try HarpMuffle(parsing: "D3").mappingStrings(none) == nil)
+        #expect(try HarpMuffle(parsing: "C2–G2").mappingStrings(none) == nil)
     }
 
     @Test

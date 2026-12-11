@@ -5,12 +5,13 @@ public import IvorTuning
 
 private import XestiTools
 
-/// The thresholds the harp pedal checks use: how long pedal changes take, and how long bass wire
-/// strings ring.
+/// The thresholds the harp pedal checks use: how long pedal changes take, and how long the strings
+/// ring, the bass wire strings longest.
 ///
 /// The defaults come from Kondonassis, *The Composer’s Guide to Writing Well for the Modern
 /// Harp*, which states its timing rules in seconds. Players and harps differ, so each threshold
-/// can be changed.
+/// can be changed, and a pedal harp’s definition can carry its own (see
+/// ``Instrument/Profile/harpPedalRules``).
 public struct HarpPedalRules {
 
     // MARK: Public Initializers
@@ -22,15 +23,20 @@ public struct HarpPedalRules {
     /// - Parameter samePedalTime:  The least time between two changes by one foot that each
     ///                             move only the same pedal, in place of `changeTime`. Defaults
     ///                             to 1 second.
+    /// - Parameter gutRingTime:    How long a gut or nylon string (any above `wireStringTop`)
+    ///                             rings after it’s played, during which its letter’s pedal
+    ///                             shouldn’t move. Defaults to 4 seconds.
     /// - Parameter wireRingTime:   How long a bass wire string rings after it’s played, during
     ///                             which its letter’s pedal shouldn’t move. Defaults to 11
     ///                             seconds.
     /// - Parameter wireStringTop:  The highest bass wire string. Defaults to F2.
     public init(changeTime: PositiveDuration<WallDuration> = Self.defaultChangeTime,
                 samePedalTime: PositiveDuration<WallDuration> = Self.defaultSamePedalTime,
+                gutRingTime: PositiveDuration<WallDuration> = Self.defaultGutRingTime,
                 wireRingTime: PositiveDuration<WallDuration> = Self.defaultWireRingTime,
                 wireStringTop: Pitch = Self.defaultWireStringTop) {
         self.changeTime = changeTime
+        self.gutRingTime = gutRingTime
         self.samePedalTime = samePedalTime
         self.wireRingTime = wireRingTime
         self.wireStringTop = wireStringTop
@@ -41,6 +47,12 @@ public struct HarpPedalRules {
     /// The least time between two changes by one foot. A change sooner than this after the same
     /// foot’s previous change is a warning.
     public var changeTime: PositiveDuration<WallDuration>
+
+    /// How long a gut or nylon string — any string above ``wireStringTop`` — rings after it’s
+    /// played. Moving its letter’s pedal sooner than this after its last attack is a warning,
+    /// unless the string is replayed at the change. Shorter than ``wireRingTime``: these strings
+    /// die away sooner, and a pedal moved under one bends its pitch rather than buzzing.
+    public var gutRingTime: PositiveDuration<WallDuration>
 
     /// The least time between two changes by one foot that each move only the same pedal, in
     /// place of ``changeTime``: the foot is already on that pedal.
@@ -65,6 +77,9 @@ extension HarpPedalRules {
     /// The default least time between two changes by one foot: 3 seconds.
     public static let defaultChangeTime = Self._seconds(3)
 
+    /// The default time a gut or nylon string rings: 4 seconds.
+    public static let defaultGutRingTime = Self._seconds(4)
+
     /// The default least time between two changes by one foot that each move only the same
     /// pedal: 1 second.
     public static let defaultSamePedalTime = Self._seconds(1)
@@ -82,9 +97,14 @@ extension HarpPedalRules {
     }
 }
 
-// MARK: - Equatable
+// MARK: - Codable
 
-extension HarpPedalRules: Equatable {
+extension HarpPedalRules: Codable {
+}
+
+// MARK: - Hashable
+
+extension HarpPedalRules: Hashable {
 }
 
 // MARK: - Sendable

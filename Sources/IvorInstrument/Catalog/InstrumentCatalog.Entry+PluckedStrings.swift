@@ -5,6 +5,8 @@ extension InstrumentCatalog.Entry {
     // MARK: Public Type Properties
 
     /// Guitar (`guitar`), sounding as General MIDI program 25 (Nylon Guitar) by default.
+    ///
+    /// The ranges assume standard tuning.
     public static let guitar = Self(catalogID: "guitar",
                                     name: "Guitar",
                                     shortName: "Gtr.",

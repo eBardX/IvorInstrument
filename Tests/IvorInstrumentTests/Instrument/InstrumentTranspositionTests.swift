@@ -98,7 +98,14 @@ extension InstrumentTranspositionTests {
                       ("+A4", 6),
                       ("-d5", -6),
                       ("+A1", 1),
-                      ("+d8", 11)])
+                      ("+d8", 11),
+                      ("+AA4", 7),
+                      ("-dd5", -5),
+                      ("+dd3", 1),
+                      ("+AAA4", 8),
+                      ("-ddd5", -4),
+                      ("+AAAA4", 9),
+                      ("-dddd5", -3)])
     func semitones(text: String,
                    expected: Int) throws {
         #expect(try makeTransposition(text).semitones == expected)

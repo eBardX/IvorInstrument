@@ -15,6 +15,8 @@ extension InstrumentCatalog.Entry {
                                        ranges: "C4...C7 | C4...A6 | C4...F6")
 
     /// Alto Saxophone (`alto-saxophone`), sounding as General MIDI program 66 (Alto Sax) by default.
+    ///
+    /// The professional range stops at written F♯6, above which lies the altissimo register.
     public static let altoSaxophone = Self(catalogID: "alto-saxophone",
                                            name: "Alto Saxophone",
                                            shortName: "A. Sax.",
@@ -25,6 +27,9 @@ extension InstrumentCatalog.Entry {
                                            ranges: "B♭3...C7 | B♭3...F♯6 | B♭3...D6")
 
     /// Baritone Saxophone (`baritone-saxophone`), sounding as General MIDI program 68 (Baritone Sax) by default.
+    ///
+    /// The professional range stops at written F♯6, above which lies the altissimo register.
+    /// It also assumes a low A instrument; the amateur range starts at B♭.
     public static let baritoneSaxophone = Self(catalogID: "baritone-saxophone",
                                                name: "Baritone Saxophone",
                                                shortName: "Bar. Sax.",
@@ -35,6 +40,8 @@ extension InstrumentCatalog.Entry {
                                                ranges: "A3...C7 | A3...F♯6 | B♭3...D6")
 
     /// Bass Clarinet (`bass-clarinet`), sounding as General MIDI program 72 (Clarinet) by default.
+    ///
+    /// The professional range assumes a low C instrument; many amateur ones stop at E♭.
     public static let bassClarinet = Self(catalogID: "bass-clarinet",
                                           name: "Bass Clarinet",
                                           shortName: "B. Cl.",
@@ -105,6 +112,8 @@ extension InstrumentCatalog.Entry {
                                          ranges: "B3...G6 | B3...E6 | C4...C6")
 
     /// Flute (`flute`), sounding as General MIDI program 74 (Flute) by default.
+    ///
+    /// The possible range assumes a B foot.
     public static let flute = Self(catalogID: "flute",
                                    name: "Flute",
                                    shortName: "Fl.",
@@ -133,6 +142,8 @@ extension InstrumentCatalog.Entry {
                                      ranges: "D4...C7 | D4...B♭6 | D4...E6")
 
     /// Soprano Saxophone (`soprano-saxophone`), sounding as General MIDI program 65 (Soprano Sax) by default.
+    ///
+    /// The professional range stops at written F♯6, above which lies the altissimo register.
     public static let sopranoSaxophone = Self(catalogID: "soprano-saxophone",
                                               name: "Soprano Saxophone",
                                               shortName: "S. Sax.",
@@ -143,6 +154,8 @@ extension InstrumentCatalog.Entry {
                                               ranges: "B♭3...C7 | B♭3...F♯6 | B♭3...D6")
 
     /// Tenor Saxophone (`tenor-saxophone`), sounding as General MIDI program 67 (Tenor Sax) by default.
+    ///
+    /// The professional range stops at written F♯6, above which lies the altissimo register.
     public static let tenorSaxophone = Self(catalogID: "tenor-saxophone",
                                             name: "Tenor Saxophone",
                                             shortName: "T. Sax.",
