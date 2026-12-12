@@ -39,6 +39,7 @@ extension InstrumentCatalogEntryPercussionTests {
         #expect(try entry.profile == Instrument.Profile(family: .percussion,
                                                         soundID: "pitched-percussion.tubular-bells",
                                                         defaultProgram: makeProgram(15),
-                                                        ranges: makeRanges("C4...F5")))
+                                                        ranges: makeRanges("C4...F5"),
+                                                        pedals: [.sustain]))
     }
 }

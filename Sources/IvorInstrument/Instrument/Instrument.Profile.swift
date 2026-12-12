@@ -29,6 +29,8 @@ extension Instrument {
         ///                             `nil`.
         /// - Parameter ranges:         The written pitches the instrument can play, or `nil`
         ///                             for no range. Defaults to `nil`.
+        /// - Parameter pedals:         The pedals and footswitches the instrument has. Defaults
+        ///                             to all of them, as an unconstrained instrument has.
         /// - Parameter isPedalHarp:    Whether the instrument is a pedal harp. Defaults to
         ///                             `false`.
         /// - Parameter harpPedalRules: The thresholds a pedal harp’s pedaling is checked
@@ -38,12 +40,14 @@ extension Instrument {
                     defaultProgram: DefaultProgram? = nil,
                     transposition: Transposition? = nil,
                     ranges: Ranges? = nil,
+                    pedals: Set<Pedal> = Self.allPedals,
                     isPedalHarp: Bool = false,
                     harpPedalRules: HarpPedalRules? = nil) {
             self.defaultProgram = defaultProgram
             self.family = family
             self.harpPedalRules = harpPedalRules
             self.isPedalHarp = isPedalHarp
+            self.pedals = pedals
             self.ranges = ranges
             self.soundID = soundID
             self.transposition = transposition
@@ -67,6 +71,14 @@ extension Instrument {
         /// set by pedals (see ``HarpPedals``).
         public var isPedalHarp: Bool
 
+        /// The pedals and footswitches the instrument has: a piano’s sustain, sostenuto and soft
+        /// pedals, say, or a vibraphone’s sustain, or none for a flute.
+        ///
+        /// It guides how a part’s pedals are shown, and a pedal entry on an instrument without
+        /// that pedal is a playability notice; it never stops a part from carrying any pedal. A
+        /// harp’s pedals aren’t among these (see ``isPedalHarp``).
+        public var pedals: Set<Pedal>
+
         /// The written pitches the instrument can play, in three grades, or `nil` for no range,
         /// as an unconstrained instrument has.
         public var ranges: Ranges?
@@ -84,6 +96,11 @@ extension Instrument {
 
 extension Instrument.Profile {
 
+    // MARK: Public Type Properties
+
+    /// Every pedal and footswitch: the ``pedals`` of an unconstrained instrument.
+    public static let allPedals = Set(Pedal.allCases)
+
     // MARK: Public Instance Properties
 
     /// A Boolean value indicating whether this profile holds no facts at all, as an
@@ -94,6 +111,7 @@ extension Instrument.Profile {
             && soundID == nil
             && transposition == nil
             && ranges == nil
+            && pedals == Self.allPedals
             && !isPedalHarp
             && harpPedalRules == nil
     }
@@ -126,6 +144,10 @@ extension Instrument.Profile {
 
         if ranges != other.ranges {
             fields.insert(.ranges)
+        }
+
+        if pedals != other.pedals {
+            fields.insert(.pedals)
         }
 
         if isPedalHarp != other.isPedalHarp {
@@ -164,6 +186,8 @@ extension Instrument.Profile: Codable {
                                                                forKey: .transposition),
                       ranges: container.decodeIfPresent(Instrument.Ranges.self,
                                                         forKey: .ranges),
+                      pedals: container.decodeIfPresent(Set<Pedal>.self,
+                                                        forKey: .pedals) ?? Self.allPedals,
                       isPedalHarp: container.decodeIfPresent(Bool.self,
                                                              forKey: .isPedalHarp) ?? false,
                       harpPedalRules: container.decodeIfPresent(HarpPedalRules.self,
@@ -173,6 +197,9 @@ extension Instrument.Profile: Codable {
     // MARK: Public Instance Methods
 
     /// Encodes this profile into the provided encoder, leaving out the facts it doesn’t hold.
+    ///
+    /// Pedals are left out when the instrument has all of them, and otherwise encoded in the
+    /// order of `Pedal.allCases`, so equal profiles encode the same.
     ///
     /// - Parameter encoder:    The encoder to write to.
     ///
@@ -198,6 +225,11 @@ extension Instrument.Profile: Codable {
         try container.encodeIfPresent(ranges,
                                       forKey: .ranges)
 
+        if pedals != Self.allPedals {
+            try container.encode(Pedal.allCases.filter { pedals.contains($0) },
+                                 forKey: .pedals)
+        }
+
         if isPedalHarp {
             try container.encode(isPedalHarp,
                                  forKey: .isPedalHarp)
@@ -214,6 +246,7 @@ extension Instrument.Profile: Codable {
         case family
         case harpPedalRules
         case isPedalHarp
+        case pedals
         case ranges
         case soundID
         case transposition

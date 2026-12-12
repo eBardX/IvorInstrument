@@ -165,11 +165,32 @@ extension InstrumentRangesTests {
         #expect(ranges.written(fromSounding: nil) == ranges)
     }
 
+    //
+    // D𝄪4 lies within C4–E4 by height, but raising it an augmented unison would need a triple
+    // sharp, while the possible range moves without trouble.
+    //
+
+    @Test
+    func sounding_unmovableAmateurIsNil() throws {
+        let ranges = try Instrument.Ranges(possible: [span("C4...E4")],
+                                           amateur: [Instrument.Ranges.Span(pitch("Dx4"))])
+
+        #expect(try ranges.sounding(through: makeTransposition("+A1")) == nil)
+    }
+
     @Test
     func sounding_unmovableBoundIsNil() throws {
         let ranges = try makeRanges("C0...C8 | C1...C7")
 
         #expect(try ranges.sounding(through: makeTransposition("-P15")) == nil)
+    }
+
+    @Test
+    func sounding_unmovableProfessionalIsNil() throws {
+        let ranges = try Instrument.Ranges(possible: [span("C4...E4")],
+                                           professional: [Instrument.Ranges.Span(pitch("Dx4"))])
+
+        #expect(try ranges.sounding(through: makeTransposition("+A1")) == nil)
     }
 
     @Test

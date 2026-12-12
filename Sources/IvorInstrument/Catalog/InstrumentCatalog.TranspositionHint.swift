@@ -7,7 +7,7 @@ extension InstrumentCatalog {
     // MARK: Public Nested Types
 
     /// What an imported file says about an instrument’s transposition, for matching it to the
-    /// catalog (see ``InstrumentCatalog/match(name:soundID:transposition:)``).
+    /// catalog (see ``InstrumentCatalog/match(names:soundID:transposition:isChoral:)``).
     ///
     /// A file that says nothing about transposition gives no hint at all (`nil`), which is not
     /// the same as `.exact(nil)`: most files leave transposition out for an instrument that

@@ -8,6 +8,7 @@ extension InstrumentCatalog.Entry {
     public static let glockenspiel = Self(catalogID: "glockenspiel",
                                           name: "Glockenspiel",
                                           shortName: "Glk.",
+                                          alternativeNames: ["Glock."],
                                           family: .percussion,
                                           soundID: "pitched-percussion.glockenspiel",
                                           program: 10,
@@ -20,6 +21,7 @@ extension InstrumentCatalog.Entry {
     public static let marimba = Self(catalogID: "marimba",
                                      name: "Marimba",
                                      shortName: "Mar.",
+                                     alternativeNames: ["Mrb."],
                                      family: .percussion,
                                      soundID: "pitched-percussion.marimba",
                                      program: 13,
@@ -37,22 +39,30 @@ extension InstrumentCatalog.Entry {
                                      ranges: "C2...C4 | D2...A3")
 
     /// Tubular Bells (`tubular-bells`), sounding as General MIDI program 15 (Tubular Bells) by default.
+    ///
+    /// Its damper pedal is the sustain.
     public static let tubularBells = Self(catalogID: "tubular-bells",
                                           name: "Tubular Bells",
                                           shortName: "T. Bells",
+                                          alternativeNames: ["Chimes"],
                                           family: .percussion,
                                           soundID: "pitched-percussion.tubular-bells",
                                           program: 15,
-                                          ranges: "C4...F5")
+                                          ranges: "C4...F5",
+                                          pedals: [.sustain])
 
     /// Vibraphone (`vibraphone`), sounding as General MIDI program 12 (Vibraphone) by default.
+    ///
+    /// Its damper pedal is the sustain.
     public static let vibraphone = Self(catalogID: "vibraphone",
                                         name: "Vibraphone",
                                         shortName: "Vib.",
+                                        alternativeNames: ["Vibes"],
                                         family: .percussion,
                                         soundID: "pitched-percussion.vibraphone",
                                         program: 12,
-                                        ranges: "F3...F6")
+                                        ranges: "F3...F6",
+                                        pedals: [.sustain])
 
     /// Xylophone (`xylophone`), sounding as General MIDI program 14 (Xylophone) by default.
     ///
@@ -60,6 +70,7 @@ extension InstrumentCatalog.Entry {
     public static let xylophone = Self(catalogID: "xylophone",
                                        name: "Xylophone",
                                        shortName: "Xyl.",
+                                       alternativeNames: ["Xylo."],
                                        family: .percussion,
                                        soundID: "pitched-percussion.xylophone",
                                        program: 14,

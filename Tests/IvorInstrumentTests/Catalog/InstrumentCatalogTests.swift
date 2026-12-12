@@ -76,6 +76,18 @@ extension InstrumentCatalogTests {
     }
 
     @Test
+    func entries_pedals() {
+        let withPedals = InstrumentCatalog.entries
+            .filter { !$0.profile.pedals.isEmpty }
+            .map { "\($0.catalogID): \(Pedal.allCases.filter($0.profile.pedals.contains).map(\.rawValue))" }
+
+        #expect(withPedals.sorted() == [#"celesta: ["sustain"]"#,
+                                        #"piano: ["sustain", "sostenuto", "soft"]"#,
+                                        #"tubular-bells: ["sustain"]"#,
+                                        #"vibraphone: ["sustain"]"#])
+    }
+
+    @Test
     func entries_rangesRoundTrip() throws {
         for entry in InstrumentCatalog.entries {
             let ranges = try #require(entry.profile.ranges, "\(entry.catalogID)")

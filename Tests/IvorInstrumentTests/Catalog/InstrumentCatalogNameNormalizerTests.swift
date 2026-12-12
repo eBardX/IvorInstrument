@@ -18,6 +18,18 @@ extension InstrumentCatalogNameNormalizerTests {
         #expect(InstrumentCatalog.NameNormalizer.baseName(of: name) == expected)
     }
 
+    @Test(arguments: [("Tpt. (V2k)", ["tpt (v2k)", "tpt"]),
+                      ("Clarinets in Bb", ["clarinets b♭", "clarinet b♭"]),
+                      ("Double Basses", ["double basses", "double bass"]),
+                      ("Oboe", ["oboe"]),
+                      ("Bass", ["bass"]),
+                      ("(V2k)", ["(v2k)"]),
+                      ("", [])])
+    func keys(name: String,
+              expected: [String]) {
+        #expect(InstrumentCatalog.NameNormalizer.keys(for: name) == expected)
+    }
+
     @Test(arguments: [("Clarinet in B♭", "clarinet b♭"),
                       ("Clarinet in Bb", "clarinet b♭"),
                       ("clarinet in B-flat", "clarinet b♭"),

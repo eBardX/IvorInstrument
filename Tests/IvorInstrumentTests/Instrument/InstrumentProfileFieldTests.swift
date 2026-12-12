@@ -15,6 +15,7 @@ extension InstrumentProfileFieldTests {
                                                       .family,
                                                       .harpPedalRules,
                                                       .isPedalHarp,
+                                                      .pedals,
                                                       .ranges,
                                                       .soundID,
                                                       .transposition])
@@ -22,6 +23,6 @@ extension InstrumentProfileFieldTests {
 
     @Test
     func hashable() {
-        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 7)
+        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 8)
     }
 }

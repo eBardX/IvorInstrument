@@ -15,7 +15,7 @@ extension Instrument.Transposition {
         /// Text after the sign that isn’t an interval, such as `"+X2"`.
         case invalidInterval(String)
 
-        /// Text that doesn’t start with `+` or `-`, such as `"M2"`.
+        /// Text that doesn’t start with `+`, `-` or `−`, such as `"M2"`.
         case missingSign(String)
 
         /// A unison, such as `"+P1"`: an instrument that sounds as written has no

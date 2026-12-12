@@ -21,7 +21,8 @@ extension InstrumentCatalogEntryKeyboardsTests {
                                                         soundID: "keyboard.celesta",
                                                         defaultProgram: makeProgram(9),
                                                         transposition: makeTransposition("+P8"),
-                                                        ranges: makeRanges("C3...C7")))
+                                                        ranges: makeRanges("C3...C7"),
+                                                        pedals: [.sustain]))
     }
 
     @Test

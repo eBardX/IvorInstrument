@@ -36,6 +36,25 @@ extension InstrumentCatalog.NameNormalizer {
         return String(name[..<range.lowerBound])
     }
 
+    //
+    // The keys to look a name up by, in order: the name normalized, then with its plurals made
+    // singular ("Clarinets in Bb" as "clarinet b♭"), and the same again without anything in
+    // parentheses ("Tpt. (V2k)" as "tpt"), with no key twice and none empty.
+    //
+    internal static func keys(for name: String) -> [String] {
+        var keys: [String] = []
+
+        for variant in [name, _removingParentheses(name)] {
+            let key = normalized(variant)
+
+            for candidate in [key, _singular(key)] where !candidate.isEmpty && !keys.contains(candidate) {
+                keys.append(candidate)
+            }
+        }
+
+        return keys
+    }
+
     internal static func normalized(_ name: String) -> String {
         let folded = name
             .folding(options: [.caseInsensitive, .diacriticInsensitive],
@@ -122,5 +141,35 @@ extension InstrumentCatalog.NameNormalizer {
         }
 
         return result
+    }
+
+    //
+    // A name without anything in parentheses: "Tpt. (V2k)" as "Tpt. ".
+    //
+    private static func _removingParentheses(_ name: String) -> String {
+        name.replacingOccurrences(of: #"\([^)]*\)"#,
+                                  with: " ",
+                                  options: .regularExpression)
+    }
+
+    //
+    // A normalized name with each plural word made singular: "basses" as "bass", "oboes" as
+    // "oboe", "trumpets" as "trumpet". A word ending in "ss" is left alone, and so is a
+    // short one.
+    //
+    private static func _singular(_ key: String) -> String {
+        key.split(separator: " ")
+            .map { word in
+                if word.hasSuffix("sses") {
+                    return String(word.dropLast(2))
+                }
+
+                if word.count > 3, word.hasSuffix("s"), !word.hasSuffix("ss") {
+                    return String(word.dropLast())
+                }
+
+                return String(word)
+            }
+            .joined(separator: " ")
     }
 }

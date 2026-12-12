@@ -11,6 +11,28 @@ struct InstrumentCatalogMatchingTests {
 
 extension InstrumentCatalogMatchingTests {
     @Test
+    func alternativeNames() {
+        #expect(match("Clar.") == "clarinet-in-b-flat")
+        #expect(match("Trb.") == "trombone")
+        #expect(match("French Horn") == "horn-in-f")
+        #expect(match("Acoustic Grand Piano") == "piano")
+        #expect(match("Contrabass") == "double-bass")
+        #expect(match("Violoncello") == "cello")
+    }
+
+    @Test
+    func alternativeNames_areNormalizedAndDistinct() {
+        for entry in InstrumentCatalog.entries {
+            let names = [entry.name] + (entry.shortName.map { [$0] } ?? [])
+
+            for alternativeName in entry.alternativeNames {
+                #expect(!alternativeName.isEmpty, "\(entry.catalogID)")
+                #expect(!names.contains(alternativeName), "\(entry.catalogID): \(alternativeName)")
+            }
+        }
+    }
+
+    @Test
     func exactHint_filters() throws {
         let aClarinet = try makeTransposition("-m3")
 
@@ -37,10 +59,34 @@ extension InstrumentCatalogMatchingTests {
     }
 
     @Test
+    func name_laterNameWhenTheFirstMatchesNothing() {
+        #expect(match("1 2", "Trumpets in C") == "trumpet-in-c")
+        #expect(match("Kazoo", "Oboe") == "oboe")
+    }
+
+    @Test
     func name_noMatch() {
         #expect(match("Kazoo") == nil)
         #expect(match("") == nil)
-        #expect(InstrumentCatalog.match(name: nil, soundID: nil, transposition: nil) == nil)
+        #expect(match() == nil)
+    }
+
+    @Test
+    func name_parenthesesIgnored() {
+        #expect(match("Tpt. (V2k)") == "trumpet-in-b-flat")
+        #expect(match("Clar. (V2k)") == "clarinet-in-b-flat")
+        #expect(match("Acoustic Guitar (nylon)") == "guitar")
+        #expect(match("Acoustic Guitar (steel)") == nil)
+    }
+
+    @Test
+    func name_plurals() {
+        #expect(match("Clarinets in Bb") == "clarinet-in-b-flat")
+        #expect(match("Trumpets in C") == "trumpet-in-c")
+        #expect(match("Oboes") == "oboe")
+        #expect(match("Double Basses") == "double-bass")
+        #expect(match("Bass Clarinets") == "bass-clarinet")
+        #expect(match("Tubular Bells") == "tubular-bells")
     }
 
     @Test
@@ -78,11 +124,42 @@ extension InstrumentCatalogMatchingTests {
     }
 
     @Test
+    func soundID_generalGivesTheEntriesUnderIt() throws {
+        let trumpet = try #require(Instrument.SoundID(stringValue: "brass.trumpet"))
+        let trombone = try #require(Instrument.SoundID(stringValue: "brass.trombone"))
+        let clarinet = try #require(Instrument.SoundID(stringValue: "wind.reed.clarinet"))
+
+        #expect(match("Tpt. (V2k)", soundID: trumpet) == "trumpet-in-b-flat")
+        #expect(match(soundID: trombone) == nil)
+        #expect(match("1 2", soundID: trombone) == nil)
+        #expect(match("Trb. (V2k)", soundID: trombone) == "trombone")
+        #expect(match("B. Trb.", soundID: trombone) == "bass-trombone")
+        #expect(match("Clar. (V2k)", soundID: clarinet) == "clarinet-in-b-flat")
+    }
+
+    @Test
+    func soundID_namesNarrowSeveral() throws {
+        let trumpet = try #require(Instrument.SoundID(stringValue: "brass.trumpet"))
+
+        #expect(match("Tpt. (V2k)", "Trumpets in C", soundID: trumpet) == "trumpet-in-c")
+        #expect(match("Trumpet in C", soundID: trumpet) == "trumpet-in-c")
+    }
+
+    @Test
+    func soundID_namesNeverWiden() throws {
+        let horn = try #require(Instrument.SoundID(stringValue: "brass.french-horn"))
+        let trumpet = try #require(Instrument.SoundID(stringValue: "brass.trumpet"))
+
+        #expect(match("Oboe", soundID: horn) == "horn-in-f")
+        #expect(match("Oboe", soundID: trumpet) == "trumpet-in-b-flat")
+    }
+
+    @Test
     func soundID_tieTakesPrimary() throws {
         let contrabass = try #require(Instrument.SoundID(stringValue: "strings.contrabass"))
 
-        #expect(match(nil, soundID: contrabass) == "double-bass")
-        #expect(try match(nil, soundID: contrabass, hint: .exact(makeTransposition("-P8"))) == "double-bass")
+        #expect(match(soundID: contrabass) == "double-bass")
+        #expect(try match(soundID: contrabass, hint: .exact(makeTransposition("-P8"))) == "double-bass")
     }
 
     @Test
@@ -93,11 +170,40 @@ extension InstrumentCatalogMatchingTests {
     }
 
     @Test
+    func voices_byNameWhenChoral() {
+        #expect(match("Soprano", isChoral: true) == "soprano")
+        #expect(match("T.", isChoral: true) == "tenor")
+        #expect(match("Bass", isChoral: true) == "bass")
+    }
+
+    @Test
+    func voices_byNameWithAVoiceSound() throws {
+        let vocals = try #require(Instrument.SoundID(stringValue: "voice.vocals"))
+
+        #expect(match("Soprano", soundID: vocals) == "soprano")
+        #expect(match("Mezzo", soundID: vocals) == "mezzo-soprano")
+        #expect(match("Voice", soundID: vocals) == nil)
+        #expect(match("Grand Piano", soundID: vocals) == nil)
+        #expect(match("Grand Piano", "Alto", soundID: vocals) == "alto")
+    }
+
+    @Test
+    func voices_looksChoral() {
+        #expect(InstrumentCatalog.looksChoral(["Soprano", "Alto", "Tenor", "Bass"]))
+        #expect(InstrumentCatalog.looksChoral(["S.", "A.", "Piano"]))
+        #expect(InstrumentCatalog.looksChoral(["Soprano 1", "Soprano 2", "Alto"]))
+        #expect(!InstrumentCatalog.looksChoral(["Soprano 1", "Soprano 2"]))
+        #expect(!InstrumentCatalog.looksChoral(["Tenor", "Bass", "Guitar"]))
+        #expect(!InstrumentCatalog.looksChoral(["Alto Sax", "Tenor Sax"]))
+        #expect(!InstrumentCatalog.looksChoral([]))
+    }
+
+    @Test
     func voices_onlyBySoundID() throws {
         let tenor = try #require(Instrument.SoundID(stringValue: "voice.tenor"))
 
         #expect(match("Tenor") == nil)
         #expect(match("Bass") == nil)
-        #expect(match(nil, soundID: tenor) == "tenor")
+        #expect(match(soundID: tenor) == "tenor")
     }
 }

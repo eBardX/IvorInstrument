@@ -11,8 +11,8 @@ Musical instrument definitions.
 The IvorInstrument framework describes the instruments a piece of music is written for:
 what each one is called, which family it belongs to, the MusicXML standard sound it
 corresponds to, the General MIDI program it sounds as by default, for a transposing
-instrument the interval it sounds from its written pitch, the pitches it can play, and
-whether it’s a pedal harp. A built-in catalog
+instrument the interval it sounds from its written pitch, the pitches it can play, the
+pedals and footswitches it has (``Pedal``), and whether it’s a pedal harp. A built-in catalog
 holds definitions of common orchestral, band, keyboard, plucked-string, vocal and
 pitched-percussion instruments, ready to be copied into a work.
 
@@ -98,11 +98,14 @@ given.
 
 ### Matching imported instruments
 
-``InstrumentCatalog/match(name:soundID:transposition:)`` finds the entry an imported
-instrument corresponds to: by its sound ID if some entry carries it, otherwise by name or
-short name (ignoring case, diacritics, part numbers and how a key is spelled), then keeping
-only the entries that agree with whatever the file says about transposition, and settling a
-tie on the entry marked primary. A copy of the matched entry is made with
+``InstrumentCatalog/match(names:soundID:transposition:isChoral:)`` finds the entry an
+imported instrument corresponds to: by its sound ID if some entry carries it or refines it,
+narrowed by the file’s names where several do; otherwise by name, short name or one of an
+entry’s alternative names (ignoring case, diacritics, part numbers, plurals, anything in
+parentheses and how a key is spelled), with voices matched by name only when the sound or
+the work (see ``InstrumentCatalog/looksChoral(_:)``) says they’re voices. It then keeps only
+the entries that agree with whatever the file says about transposition, and settles a tie on
+the entry marked primary. A copy of the matched entry is made with
 ``Instrument/init(copying:name:shortName:)``, keeping the file’s labels.
 
 ### Updating copies
@@ -122,6 +125,7 @@ stops reporting the change.
 - ``Instrument/DefaultProgram``
 - ``Instrument/SoundID``
 - ``Instrument/Transposition``
+- ``Pedal``
 
 ### Ranges
 

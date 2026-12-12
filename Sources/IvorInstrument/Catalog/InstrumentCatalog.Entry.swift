@@ -12,13 +12,18 @@ extension InstrumentCatalog {
 
         // MARK: Public Instance Properties
 
+        /// Other names and abbreviations scores and files commonly give the instrument, such as
+        /// “Clar.” or “French Horn”, which ``InstrumentCatalog/match(names:soundID:transposition:isChoral:)``
+        /// accepts as well as ``name`` and ``shortName``.
+        public let alternativeNames: [String]
+
         /// The ID of this entry, which never changes once the entry ships.
         public let catalogID: Instrument.CatalogID
 
         /// A Boolean value indicating whether this entry is the one to choose when an imported
         /// instrument matches several entries equally well: entries sharing a sound ID, or
-        /// sharing a name but for their key, such as the horns in F and in E♭ (see
-        /// ``InstrumentCatalog/match(name:soundID:transposition:)``).
+        /// sharing a name but for their key, such as the clarinets in B♭ and in A (see
+        /// ``InstrumentCatalog/match(names:soundID:transposition:isChoral:)``).
         public let isPrimary: Bool
 
         /// The display name.
@@ -34,19 +39,24 @@ extension InstrumentCatalog {
 
         //
         // Catalog data is written in code, so an invalid value is a programmer error, which the
-        // catalog's tests catch; it traps rather than failing quietly.
+        // catalog's tests catch; it traps rather than failing quietly. Unlike a profile's, an
+        // entry's pedals default to none: most instruments have none, so only those that do say
+        // so.
         //
         internal init(catalogID: String,
                       name: String,
                       shortName: String,
+                      alternativeNames: [String] = [],
                       family: Instrument.Family,
                       soundID: String,
                       program: Int,
                       transposition: String? = nil,
                       ranges: String? = nil,
+                      pedals: Set<Pedal> = [],
                       isPedalHarp: Bool = false,
                       isPrimary: Bool = false) {
             // swiftlint:disable force_try force_unwrapping
+            self.alternativeNames = alternativeNames
             self.catalogID = Instrument.CatalogID(stringValue: catalogID)!
             self.isPrimary = isPrimary
             self.name = name
@@ -55,6 +65,7 @@ extension InstrumentCatalog {
                                               defaultProgram: Instrument.DefaultProgram(program: program)!,
                                               transposition: transposition.map { try! Instrument.Transposition(stringValue: $0) },
                                               ranges: ranges.map { try! Self._parseRanges($0) },
+                                              pedals: pedals,
                                               isPedalHarp: isPedalHarp)
             self.shortName = shortName
             // swiftlint:enable force_try force_unwrapping

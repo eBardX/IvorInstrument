@@ -39,6 +39,7 @@ extension InstrumentCatalogEntryBrassTests {
         #expect(try entry.profile == Instrument.Profile(family: .brass,
                                                         soundID: "brass.trumpet.c",
                                                         defaultProgram: makeProgram(57),
-                                                        ranges: makeRanges("F♯3...E6 | F♯3...C6 | F♯3...G5")))
+                                                        ranges: makeRanges("F♯3...E6 | F♯3...C6 | F♯3...G5"),
+                                                        pedals: []))
     }
 }

@@ -22,7 +22,8 @@ extension InstrumentCatalogEntryTests {
                                                         soundID: "wind.reed.clarinet.bflat",
                                                         defaultProgram: makeProgram(72),
                                                         transposition: makeTransposition("-M2"),
-                                                        ranges: makeRanges("E3...C7 | E3...A6 | E3...C6")))
+                                                        ranges: makeRanges("E3...C7 | E3...A6 | E3...C6"),
+                                                        pedals: []))
     }
 
     @Test

@@ -19,6 +19,9 @@ extension Instrument.Profile {
         /// Whether the instrument is a pedal harp.
         case isPedalHarp
 
+        /// The pedals and footswitches the instrument has.
+        case pedals
+
         /// The written pitches the instrument can play.
         case ranges
 
