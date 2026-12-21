@@ -29,6 +29,9 @@ extension Instrument {
         ///                             `nil`.
         /// - Parameter ranges:         The written pitches the instrument can play, or `nil`
         ///                             for no range. Defaults to `nil`.
+        /// - Parameter clefs:          The clefs the instrument’s music is written in, most
+        ///                             preferred first, with none twice; empty if none is
+        ///                             known. Defaults to empty.
         /// - Parameter pedals:         The pedals and footswitches the instrument has. Defaults
         ///                             to all of them, as an unconstrained instrument has.
         /// - Parameter isPedalHarp:    Whether the instrument is a pedal harp. Defaults to
@@ -40,9 +43,11 @@ extension Instrument {
                     defaultProgram: DefaultProgram? = nil,
                     transposition: Transposition? = nil,
                     ranges: Ranges? = nil,
+                    clefs: [Clef] = [],
                     pedals: Set<Pedal> = Self.allPedals,
                     isPedalHarp: Bool = false,
                     harpPedalRules: HarpPedalRules? = nil) {
+            self.clefs = clefs
             self.defaultProgram = defaultProgram
             self.family = family
             self.harpPedalRules = harpPedalRules
@@ -54,6 +59,14 @@ extension Instrument {
         }
 
         // MARK: Public Instance Properties
+
+        /// The clefs the instrument’s music is written in, most preferred first, with none
+        /// twice; empty if none is known.
+        ///
+        /// A viola’s are alto and treble, say, and a cello’s bass, tenor and treble. A score
+        /// export gives each staff the first that suits its notes (and a piano’s or harp’s
+        /// second staff the second clef, if it suits).
+        public var clefs: [Clef]
 
         /// The General MIDI program the instrument sounds as when nothing else assigns it a
         /// sound, or `nil` for none.
@@ -111,6 +124,7 @@ extension Instrument.Profile {
             && soundID == nil
             && transposition == nil
             && ranges == nil
+            && clefs.isEmpty
             && pedals == Self.allPedals
             && !isPedalHarp
             && harpPedalRules == nil
@@ -144,6 +158,10 @@ extension Instrument.Profile {
 
         if ranges != other.ranges {
             fields.insert(.ranges)
+        }
+
+        if clefs != other.clefs {
+            fields.insert(.clefs)
         }
 
         if pedals != other.pedals {
@@ -186,6 +204,8 @@ extension Instrument.Profile: Codable {
                                                                forKey: .transposition),
                       ranges: container.decodeIfPresent(Instrument.Ranges.self,
                                                         forKey: .ranges),
+                      clefs: container.decodeIfPresent([Instrument.Clef].self,
+                                                       forKey: .clefs) ?? [],
                       pedals: container.decodeIfPresent(Set<Pedal>.self,
                                                         forKey: .pedals) ?? Self.allPedals,
                       isPedalHarp: container.decodeIfPresent(Bool.self,
@@ -197,6 +217,8 @@ extension Instrument.Profile: Codable {
     // MARK: Public Instance Methods
 
     /// Encodes this profile into the provided encoder, leaving out the facts it doesn’t hold.
+    ///
+    /// Clefs are left out when none is known.
     ///
     /// Pedals are left out when the instrument has all of them, and otherwise encoded in the
     /// order of `Pedal.allCases`, so equal profiles encode the same.
@@ -225,6 +247,11 @@ extension Instrument.Profile: Codable {
         try container.encodeIfPresent(ranges,
                                       forKey: .ranges)
 
+        if !clefs.isEmpty {
+            try container.encode(clefs,
+                                 forKey: .clefs)
+        }
+
         if pedals != Self.allPedals {
             try container.encode(Pedal.allCases.filter { pedals.contains($0) },
                                  forKey: .pedals)
@@ -242,6 +269,7 @@ extension Instrument.Profile: Codable {
     // MARK: Private Nested Types
 
     private enum CodingKeys: String, CodingKey {
+        case clefs
         case defaultProgram
         case family
         case harpPedalRules

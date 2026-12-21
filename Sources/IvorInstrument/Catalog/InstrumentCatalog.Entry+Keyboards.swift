@@ -15,6 +15,7 @@ extension InstrumentCatalog.Entry {
                                      program: 9,
                                      transposition: "+P8",
                                      ranges: "C3...C7",
+                                     clefs: [.treble, .bass],
                                      pedals: [.sustain])
 
     /// Organ (`organ`), sounding as General MIDI program 20 (Church Organ) by default.
@@ -29,7 +30,8 @@ extension InstrumentCatalog.Entry {
                                    family: .keyboard,
                                    soundID: "keyboard.organ.pipe",
                                    program: 20,
-                                   ranges: "C2...C7")
+                                   ranges: "C2...C7",
+                                   clefs: [.treble, .bass])
 
     /// Piano (`piano`), sounding as General MIDI program 1 (Acoustic Grand Piano) by default.
     public static let piano = Self(catalogID: "piano",
@@ -40,6 +42,7 @@ extension InstrumentCatalog.Entry {
                                    soundID: "keyboard.piano",
                                    program: 1,
                                    ranges: "A0...C8",
+                                   clefs: [.treble, .bass],
                                    pedals: [.sustain, .sostenuto, .soft])
 
     // MARK: Internal Type Properties

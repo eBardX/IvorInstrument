@@ -15,7 +15,8 @@ extension InstrumentCatalog.Entry {
                                     soundID: "pluck.guitar.nylon-string",
                                     program: 25,
                                     transposition: "-P8",
-                                    ranges: "E3...B5 | E3...A5 | E3...E5")
+                                    ranges: "E3...B5 | E3...A5 | E3...E5",
+                                    clefs: [.treble])
 
     /// Harp (`harp`), sounding as General MIDI program 47 (Orchestral Harp) by default.
     public static let harp = Self(catalogID: "harp",
@@ -26,6 +27,7 @@ extension InstrumentCatalog.Entry {
                                   soundID: "pluck.harp",
                                   program: 47,
                                   ranges: "C♭1...G♯7",
+                                  clefs: [.treble, .bass],
                                   isPedalHarp: true)
 
     // MARK: Internal Type Properties

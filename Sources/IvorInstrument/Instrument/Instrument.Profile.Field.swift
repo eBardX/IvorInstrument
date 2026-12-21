@@ -7,6 +7,9 @@ extension Instrument.Profile {
     /// The facts a profile holds, for saying which of them differ between two profiles (see
     /// ``Instrument/Profile/differingFields(from:)``).
     public enum Field {
+        /// The clefs the instrument’s music is written in.
+        case clefs
+
         /// The General MIDI program the instrument sounds as by default.
         case defaultProgram
 

@@ -13,7 +13,8 @@ extension InstrumentCatalog.Entry {
                                           soundID: "pitched-percussion.glockenspiel",
                                           program: 10,
                                           transposition: "+P15",
-                                          ranges: "G3...C6")
+                                          ranges: "G3...C6",
+                                          clefs: [.treble])
 
     /// Marimba (`marimba`), sounding as General MIDI program 13 (Marimba) by default.
     ///
@@ -25,7 +26,8 @@ extension InstrumentCatalog.Entry {
                                      family: .percussion,
                                      soundID: "pitched-percussion.marimba",
                                      program: 13,
-                                     ranges: "C2...C7")
+                                     ranges: "C2...C7",
+                                     clefs: [.treble, .bass])
 
     /// Timpani (`timpani`), sounding as General MIDI program 48 (Timpani) by default.
     ///
@@ -36,7 +38,8 @@ extension InstrumentCatalog.Entry {
                                      family: .percussion,
                                      soundID: "drum.timpani",
                                      program: 48,
-                                     ranges: "C2...C4 | D2...A3")
+                                     ranges: "C2...C4 | D2...A3",
+                                     clefs: [.bass])
 
     /// Tubular Bells (`tubular-bells`), sounding as General MIDI program 15 (Tubular Bells) by default.
     ///
@@ -49,6 +52,7 @@ extension InstrumentCatalog.Entry {
                                           soundID: "pitched-percussion.tubular-bells",
                                           program: 15,
                                           ranges: "C4...F5",
+                                          clefs: [.treble],
                                           pedals: [.sustain])
 
     /// Vibraphone (`vibraphone`), sounding as General MIDI program 12 (Vibraphone) by default.
@@ -62,6 +66,7 @@ extension InstrumentCatalog.Entry {
                                         soundID: "pitched-percussion.vibraphone",
                                         program: 12,
                                         ranges: "F3...F6",
+                                        clefs: [.treble],
                                         pedals: [.sustain])
 
     /// Xylophone (`xylophone`), sounding as General MIDI program 14 (Xylophone) by default.
@@ -75,7 +80,8 @@ extension InstrumentCatalog.Entry {
                                        soundID: "pitched-percussion.xylophone",
                                        program: 14,
                                        transposition: "+P8",
-                                       ranges: "F3...C7")
+                                       ranges: "F3...C7",
+                                       clefs: [.treble])
 
     // MARK: Internal Type Properties
 

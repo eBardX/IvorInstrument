@@ -12,7 +12,8 @@ extension InstrumentCatalog.Entry {
                                           family: .brass,
                                           soundID: "brass.trombone.bass",
                                           program: 58,
-                                          ranges: "C1...C5 | B♭1...G4 | C2...F4")
+                                          ranges: "C1...C5 | B♭1...G4 | C2...F4",
+                                          clefs: [.bass, .tenor])
 
     /// Horn in F (`horn-in-f`), sounding as General MIDI program 61 (French Horn) by default.
     ///
@@ -26,6 +27,7 @@ extension InstrumentCatalog.Entry {
                                      program: 61,
                                      transposition: "-P5",
                                      ranges: "F♯2...C6 | C3...A5 | G3...F5",
+                                     clefs: [.treble, .bass],
                                      isPrimary: true)
 
     /// Trombone (`trombone`), sounding as General MIDI program 58 (Trombone) by default.
@@ -38,7 +40,8 @@ extension InstrumentCatalog.Entry {
                                       family: .brass,
                                       soundID: "brass.trombone.tenor",
                                       program: 58,
-                                      ranges: "E1...B♭1, C2...F5 | E2...D5 | F2...B♭4")
+                                      ranges: "E1...B♭1, C2...F5 | E2...D5 | F2...B♭4",
+                                      clefs: [.bass, .tenor, .alto])
 
     /// Trumpet in B♭ (`trumpet-in-b-flat`), sounding as General MIDI program 57 (Trumpet) by default.
     ///
@@ -52,6 +55,7 @@ extension InstrumentCatalog.Entry {
                                             program: 57,
                                             transposition: "-M2",
                                             ranges: "F♯3...F6 | F♯3...C6 | F♯3...G5",
+                                            clefs: [.treble],
                                             isPrimary: true)
 
     /// Trumpet in C (`trumpet-in-c`), sounding as General MIDI program 57 (Trumpet) by default.
@@ -62,7 +66,8 @@ extension InstrumentCatalog.Entry {
                                         family: .brass,
                                         soundID: "brass.trumpet.c",
                                         program: 57,
-                                        ranges: "F♯3...E6 | F♯3...C6 | F♯3...G5")
+                                        ranges: "F♯3...E6 | F♯3...C6 | F♯3...G5",
+                                        clefs: [.treble])
 
     /// Tuba (`tuba`), sounding as General MIDI program 59 (Tuba) by default.
     public static let tuba = Self(catalogID: "tuba",
@@ -71,7 +76,8 @@ extension InstrumentCatalog.Entry {
                                   family: .brass,
                                   soundID: "brass.tuba",
                                   program: 59,
-                                  ranges: "D1...G4 | E1...F4 | G1...C4")
+                                  ranges: "D1...G4 | E1...F4 | G1...C4",
+                                  clefs: [.bass])
 
     // MARK: Internal Type Properties
 

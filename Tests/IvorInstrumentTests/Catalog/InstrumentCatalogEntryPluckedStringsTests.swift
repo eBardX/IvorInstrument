@@ -22,6 +22,7 @@ extension InstrumentCatalogEntryPluckedStringsTests {
                                                         defaultProgram: makeProgram(25),
                                                         transposition: makeTransposition("-P8"),
                                                         ranges: makeRanges("E3...B5 | E3...A5 | E3...E5"),
+                                                        clefs: [.treble],
                                                         pedals: []))
     }
 

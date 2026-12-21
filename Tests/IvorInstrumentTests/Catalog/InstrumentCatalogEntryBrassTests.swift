@@ -40,6 +40,7 @@ extension InstrumentCatalogEntryBrassTests {
                                                         soundID: "brass.trumpet.c",
                                                         defaultProgram: makeProgram(57),
                                                         ranges: makeRanges("F♯3...E6 | F♯3...C6 | F♯3...G5"),
+                                                        clefs: [.treble],
                                                         pedals: []))
     }
 }

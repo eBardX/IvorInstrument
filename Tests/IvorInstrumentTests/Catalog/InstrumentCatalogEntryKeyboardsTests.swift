@@ -22,6 +22,7 @@ extension InstrumentCatalogEntryKeyboardsTests {
                                                         defaultProgram: makeProgram(9),
                                                         transposition: makeTransposition("+P8"),
                                                         ranges: makeRanges("C3...C7"),
+                                                        clefs: [.treble, .bass],
                                                         pedals: [.sustain]))
     }
 

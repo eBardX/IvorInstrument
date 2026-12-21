@@ -40,6 +40,7 @@ extension InstrumentCatalogEntryPercussionTests {
                                                         soundID: "pitched-percussion.tubular-bells",
                                                         defaultProgram: makeProgram(15),
                                                         ranges: makeRanges("C4...F5"),
+                                                        clefs: [.treble],
                                                         pedals: [.sustain]))
     }
 }

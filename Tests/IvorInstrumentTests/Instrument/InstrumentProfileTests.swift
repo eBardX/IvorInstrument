@@ -22,6 +22,14 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func codingRoundTrip_withClefs() throws {
+        let profile = Instrument.Profile(family: .bowedString,
+                                         clefs: [.bass, .tenor, .treble])
+
+        #expect(try codingRoundTrip(profile) == profile)
+    }
+
+    @Test
     func codingRoundTrip_withHarpPedalRules() throws {
         let profile = Instrument.Profile(family: .pluckedString,
                                          isPedalHarp: true,
@@ -86,10 +94,24 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func decode_unknownClefThrows() {
+        #expect(throws: DecodingError.self) {
+            try decodeJSON(Instrument.Profile.self, #"{"clefs":["soprano"]}"#)
+        }
+    }
+
+    @Test
     func decode_unknownPedalThrows() {
         #expect(throws: DecodingError.self) {
             try decodeJSON(Instrument.Profile.self, #"{"pedals":["damper"]}"#)
         }
+    }
+
+    @Test
+    func decode_withoutClefsHasNone() throws {
+        let profile = try decodeJSON(Instrument.Profile.self, #"{"family":"voice"}"#)
+
+        #expect(profile.clefs.isEmpty)
     }
 
     @Test
@@ -122,6 +144,7 @@ extension InstrumentProfileTests {
                                           defaultProgram: makeProgram(61),
                                           transposition: makeTransposition("-P5"),
                                           ranges: makeRanges("F♯2...C6"),
+                                          clefs: [.treble, .bass],
                                           pedals: [.sustain],
                                           isPedalHarp: true,
                                           harpPedalRules: HarpPedalRules(changeTime: positiveSeconds(4)))
@@ -151,7 +174,19 @@ extension InstrumentProfileTests {
 
         #expect(base.differingFields(from: other) == [.pedals])
 
+        other = base
+        other.clefs = [.bass, .treble]
+
+        #expect(base.differingFields(from: other) == [.clefs])
+
         #expect(base.differingFields(from: Instrument.Profile()) == Set(Instrument.Profile.Field.allCases))
+    }
+
+    @Test
+    func encode_clefsInPreferenceOrder() throws {
+        let profile = Instrument.Profile(clefs: [.alto, .treble8vb, .percussion])
+
+        #expect(try encodedJSON(profile) == #"{"clefs":["alto","treble8vb","percussion"]}"#)
     }
 
     @Test
@@ -263,6 +298,11 @@ extension InstrumentProfileTests {
         other.pedals = [.sustain]
 
         #expect(other != base)
+
+        other = base
+        other.clefs = [.bass]
+
+        #expect(other != base)
     }
 
     @Test
@@ -273,6 +313,7 @@ extension InstrumentProfileTests {
         #expect(try !Instrument.Profile(defaultProgram: makeProgram(54)).isEmpty)
         #expect(try !Instrument.Profile(transposition: makeTransposition("+P8")).isEmpty)
         #expect(try !Instrument.Profile(ranges: makeRanges("A0...C8")).isEmpty)
+        #expect(!Instrument.Profile(clefs: [.treble]).isEmpty)
         #expect(!Instrument.Profile(pedals: []).isEmpty)
         #expect(!Instrument.Profile(pedals: [.sustain]).isEmpty)
         #expect(Instrument.Profile(pedals: Set(Pedal.allCases)).isEmpty)

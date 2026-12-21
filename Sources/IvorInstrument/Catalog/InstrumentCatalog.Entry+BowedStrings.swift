@@ -14,7 +14,8 @@ extension InstrumentCatalog.Entry {
                                    family: .bowedString,
                                    soundID: "strings.cello",
                                    program: 43,
-                                   ranges: "C2...C6 | C2...A5 | C2...A4")
+                                   ranges: "C2...C6 | C2...A5 | C2...A4",
+                                   clefs: [.bass, .tenor, .treble])
 
     /// Double Bass (`double-bass`), sounding as General MIDI program 44 (Contrabass) by default.
     public static let doubleBass = Self(catalogID: "double-bass",
@@ -26,6 +27,7 @@ extension InstrumentCatalog.Entry {
                                         program: 44,
                                         transposition: "-P8",
                                         ranges: "E2...G5 | E2...D5 | E2...E4",
+                                        clefs: [.bass, .tenor, .treble],
                                         isPrimary: true)
 
     /// Viola (`viola`), sounding as General MIDI program 42 (Viola) by default.
@@ -36,7 +38,8 @@ extension InstrumentCatalog.Entry {
                                    family: .bowedString,
                                    soundID: "strings.viola",
                                    program: 42,
-                                   ranges: "C3...A6 | C3...E6 | C3...G5")
+                                   ranges: "C3...A6 | C3...E6 | C3...G5",
+                                   clefs: [.alto, .treble])
 
     /// Violin (`violin`), sounding as General MIDI program 41 (Violin) by default.
     ///
@@ -48,7 +51,8 @@ extension InstrumentCatalog.Entry {
                                     family: .bowedString,
                                     soundID: "strings.violin",
                                     program: 41,
-                                    ranges: "G3...A7 | G3...C7 | G3...D6")
+                                    ranges: "G3...A7 | G3...C7 | G3...D6",
+                                    clefs: [.treble])
 
     // MARK: Internal Type Properties
 

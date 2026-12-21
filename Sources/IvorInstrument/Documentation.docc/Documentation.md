@@ -12,9 +12,10 @@ The IvorInstrument framework describes the instruments a piece of music is writt
 what each one is called, which family it belongs to, the MusicXML standard sound it
 corresponds to, the General MIDI program it sounds as by default, for a transposing
 instrument the interval it sounds from its written pitch, the pitches it can play, the
-pedals and footswitches it has (``Pedal``), and whether it’s a pedal harp. A built-in catalog
-holds definitions of common orchestral, band, keyboard, plucked-string, vocal and
-pitched-percussion instruments, ready to be copied into a work.
+clefs its music is written in (``Instrument/Clef``), the pedals and footswitches it has
+(``Pedal``), and whether it’s a pedal harp. A built-in catalog holds definitions of common
+orchestral, band, keyboard, plucked-string, vocal and pitched-percussion instruments, ready
+to be copied into a work.
 
 It also holds the value types that describe a pedal harp: its strings, pedal settings,
 muffles, and the thresholds used to check pedaling.
@@ -125,6 +126,7 @@ stops reporting the change.
 - ``Instrument/DefaultProgram``
 - ``Instrument/SoundID``
 - ``Instrument/Transposition``
+- ``Instrument/Clef``
 - ``Pedal``
 
 ### Ranges

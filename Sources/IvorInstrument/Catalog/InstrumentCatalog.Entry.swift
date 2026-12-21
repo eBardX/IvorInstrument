@@ -52,6 +52,7 @@ extension InstrumentCatalog {
                       program: Int,
                       transposition: String? = nil,
                       ranges: String? = nil,
+                      clefs: [Instrument.Clef],
                       pedals: Set<Pedal> = [],
                       isPedalHarp: Bool = false,
                       isPrimary: Bool = false) {
@@ -65,6 +66,7 @@ extension InstrumentCatalog {
                                               defaultProgram: Instrument.DefaultProgram(program: program)!,
                                               transposition: transposition.map { try! Instrument.Transposition(stringValue: $0) },
                                               ranges: ranges.map { try! Self._parseRanges($0) },
+                                              clefs: clefs,
                                               pedals: pedals,
                                               isPedalHarp: isPedalHarp)
             self.shortName = shortName

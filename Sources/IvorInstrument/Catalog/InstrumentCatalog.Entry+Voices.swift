@@ -11,7 +11,8 @@ extension InstrumentCatalog.Entry {
                                   family: .voice,
                                   soundID: "voice.alto",
                                   program: 54,
-                                  ranges: "E3...A5 | F3...F5 | G3...D5")
+                                  ranges: "E3...A5 | F3...F5 | G3...D5",
+                                  clefs: [.treble])
 
     /// Baritone (`baritone`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let baritone = Self(catalogID: "baritone",
@@ -20,7 +21,8 @@ extension InstrumentCatalog.Entry {
                                       family: .voice,
                                       soundID: "voice.baritone",
                                       program: 54,
-                                      ranges: "F2...A4 | A2...G4 | A2...E4")
+                                      ranges: "F2...A4 | A2...G4 | A2...E4",
+                                      clefs: [.bass])
 
     /// Bass (`bass`), sounding as General MIDI program 54 (Voice Oohs) by default.
     ///
@@ -32,7 +34,8 @@ extension InstrumentCatalog.Entry {
                                   family: .voice,
                                   soundID: "voice.bass",
                                   program: 54,
-                                  ranges: "C2...F4 | E2...E4 | F2...C4")
+                                  ranges: "C2...F4 | E2...E4 | F2...C4",
+                                  clefs: [.bass])
 
     /// Mezzo-soprano (`mezzo-soprano`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let mezzoSoprano = Self(catalogID: "mezzo-soprano",
@@ -42,7 +45,8 @@ extension InstrumentCatalog.Entry {
                                           family: .voice,
                                           soundID: "voice.mezzo-soprano",
                                           program: 54,
-                                          ranges: "G3...C6 | A3...A5 | A3...F5")
+                                          ranges: "G3...C6 | A3...A5 | A3...F5",
+                                          clefs: [.treble])
 
     /// Soprano (`soprano`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let soprano = Self(catalogID: "soprano",
@@ -52,7 +56,8 @@ extension InstrumentCatalog.Entry {
                                      family: .voice,
                                      soundID: "voice.soprano",
                                      program: 54,
-                                     ranges: "B♭3...F6 | C4...C6 | C4...G5")
+                                     ranges: "B♭3...F6 | C4...C6 | C4...G5",
+                                     clefs: [.treble])
 
     /// Tenor (`tenor`), sounding as General MIDI program 54 (Voice Oohs) by default.
     public static let tenor = Self(catalogID: "tenor",
@@ -63,7 +68,8 @@ extension InstrumentCatalog.Entry {
                                    soundID: "voice.tenor",
                                    program: 54,
                                    transposition: "-P8",
-                                   ranges: "B♭3...D6 | C4...C6 | D4...G5")
+                                   ranges: "B♭3...D6 | C4...C6 | D4...G5",
+                                   clefs: [.treble8vb])
 
     // MARK: Internal Type Properties
 

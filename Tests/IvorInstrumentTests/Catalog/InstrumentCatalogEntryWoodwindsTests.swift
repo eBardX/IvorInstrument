@@ -22,6 +22,7 @@ extension InstrumentCatalogEntryWoodwindsTests {
                                                         defaultProgram: makeProgram(72),
                                                         transposition: makeTransposition("-M9"),
                                                         ranges: makeRanges("C3...G6 | C3...E6 | E♭3...C6"),
+                                                        clefs: [.treble],
                                                         pedals: []))
     }
 

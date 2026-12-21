@@ -12,6 +12,25 @@ struct InstrumentCatalogTests {
 
 extension InstrumentCatalogTests {
     @Test
+    func entries_clefs() {
+        let clefs = Dictionary(uniqueKeysWithValues: InstrumentCatalog.entries.map { ($0.catalogID.stringValue, $0.profile.clefs) })
+
+        for (catalogID, entryClefs) in clefs {
+            #expect(!entryClefs.isEmpty, "\(catalogID)")
+            #expect(Set(entryClefs).count == entryClefs.count, "\(catalogID)")
+        }
+
+        #expect(clefs["viola"] == [.alto, .treble])
+        #expect(clefs["cello"] == [.bass, .tenor, .treble])
+        #expect(clefs["trombone"] == [.bass, .tenor, .alto])
+        #expect(clefs["piano"] == [.treble, .bass])
+        #expect(clefs["harp"] == [.treble, .bass])
+        #expect(clefs["tenor"] == [.treble8vb])
+        #expect(clefs["guitar"] == [.treble])
+        #expect(clefs["timpani"] == [.bass])
+    }
+
+    @Test
     func entries_completeProfiles() {
         for entry in InstrumentCatalog.entries {
             #expect(entry.profile.family != nil, "\(entry.catalogID)")
