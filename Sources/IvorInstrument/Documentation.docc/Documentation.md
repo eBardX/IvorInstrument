@@ -109,6 +109,9 @@ the entries that agree with whatever the file says about transposition, and sett
 the entry marked primary. A copy of the matched entry is made with
 ``Instrument/init(copying:name:shortName:)``, keeping the file’s labels.
 
+``InstrumentMatcher`` does the same for a list of the user’s own definitions, by name
+and short name only, so that they can be tried before the catalog.
+
 ### Updating copies
 
 When the catalog changes an entry, ``InstrumentCatalog/pendingUpdate(for:)`` reports what a
@@ -144,6 +147,7 @@ stops reporting the change.
 - ``Instrument/Origin``
 - ``InstrumentCatalog/TranspositionHint``
 - ``InstrumentCatalog/PendingUpdate``
+- ``InstrumentMatcher``
 
 ### Harps
 

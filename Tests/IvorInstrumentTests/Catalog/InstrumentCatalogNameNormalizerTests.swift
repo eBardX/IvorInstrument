@@ -30,6 +30,24 @@ extension InstrumentCatalogNameNormalizerTests {
         #expect(InstrumentCatalog.NameNormalizer.keys(for: name) == expected)
     }
 
+    @Test(arguments: [("Clarinet in B♭", "clarinet"),
+                      ("Clarinet in B flat 2", "clarinet"),
+                      ("Horn in F", "horn"),
+                      ("Horn in F#", "horn"),
+                      ("Violin", nil),
+                      ("Violin in scordatura", nil),
+                      ("Trumpet in C major", nil),
+                      ("Horn in F sharp", "horn"),
+                      ("clarinet IN a", "clarinet"),
+                      ("Music in Time in G", "music time"),
+                      ("Horn in H", nil),
+                      ("Horn in", nil),
+                      ("", nil)])
+    func keyWithoutPitch(name: String,
+                         expected: String?) {
+        #expect(InstrumentCatalog.NameNormalizer.keyWithoutPitch(for: name) == expected)
+    }
+
     @Test(arguments: [("Clarinet in B♭", "clarinet b♭"),
                       ("Clarinet in Bb", "clarinet b♭"),
                       ("clarinet in B-flat", "clarinet b♭"),

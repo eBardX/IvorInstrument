@@ -75,7 +75,7 @@ extension InstrumentCatalog {
                                      isChoral: isChoral)
 
         if let transposition {
-            candidates.removeAll { !_agrees($0, with: transposition) }
+            candidates.removeAll { !agrees($0.profile, with: transposition) }
         }
 
         guard candidates.count > 1
@@ -84,6 +84,33 @@ extension InstrumentCatalog {
         let primaries = candidates.filter(\.isPrimary)
 
         return primaries.count == 1 ? primaries.first : nil
+    }
+
+    // MARK: Internal Type Methods
+
+    //
+    // Whether an instrument transposes as `hint` says.
+    //
+    internal static func agrees(_ profile: Instrument.Profile,
+                                with hint: TranspositionHint) -> Bool {
+        let transposition = profile.transposition
+
+        switch hint {
+        case let .exact(expected):
+            return transposition == expected
+
+        case let .pitchClass(pitchClass):
+            let sounding = transposition.map { middleC.transposed(by: $0.interval) } ?? middleC
+
+            return sounding?.pitchClass == pitchClass
+        }
+    }
+
+    //
+    // Whether a sound ID is a voice's, "voice" itself or one under it.
+    //
+    internal static func isVoice(_ soundID: Instrument.SoundID) -> Bool {
+        soundID.stringValue == voicePrefix || soundID.stringValue.hasPrefix(voicePrefix + ".")
     }
 
     // MARK: Private Type Properties
@@ -109,21 +136,6 @@ extension InstrumentCatalog {
 
     // MARK: Private Type Methods
 
-    private static func _agrees(_ entry: Entry,
-                                with hint: TranspositionHint) -> Bool {
-        let transposition = entry.profile.transposition
-
-        switch hint {
-        case let .exact(expected):
-            return transposition == expected
-
-        case let .pitchClass(pitchClass):
-            let sounding = transposition.map { middleC.transposed(by: $0.interval) } ?? middleC
-
-            return sounding?.pitchClass == pitchClass
-        }
-    }
-
     private static func _candidates(names: [String],
                                     soundID: Instrument.SoundID?,
                                     isChoral: Bool) -> [Entry] {
@@ -131,7 +143,7 @@ extension InstrumentCatalog {
 
         guard !bySound.isEmpty
         else {
-            let isVoice = soundID.map(_isVoice) ?? false
+            let isVoice = soundID.map(isVoice) ?? false
 
             for name in names {
                 let byName = _nameCandidates(name: name,
@@ -159,10 +171,6 @@ extension InstrumentCatalog {
         }
 
         return bySound
-    }
-
-    private static func _isVoice(_ soundID: Instrument.SoundID) -> Bool {
-        soundID.stringValue == voicePrefix || soundID.stringValue.hasPrefix(voicePrefix + ".")
     }
 
     private static func _nameCandidates(name: String,

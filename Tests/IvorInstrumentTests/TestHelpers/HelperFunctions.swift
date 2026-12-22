@@ -62,6 +62,17 @@ internal func makeTransposition(_ stringValue: String) throws -> Instrument.Tran
 }
 
 internal func match(_ names: String...,
+                    in library: [Instrument],
+                    soundID: Instrument.SoundID? = nil,
+                    hint: InstrumentCatalog.TranspositionHint? = nil,
+                    isChoral: Bool = false) -> String? {
+    InstrumentMatcher(instruments: library).match(names: names,
+                                                  soundID: soundID,
+                                                  transposition: hint,
+                                                  isChoral: isChoral)?.name
+}
+
+internal func match(_ names: String...,
                     soundID: Instrument.SoundID? = nil,
                     hint: InstrumentCatalog.TranspositionHint? = nil,
                     isChoral: Bool = false) -> String? {

@@ -55,6 +55,23 @@ extension InstrumentCatalog.NameNormalizer {
         return keys
     }
 
+    //
+    // A name's key without its final key ("clarinet" for "Clarinet in B♭"), or `nil` if it
+    // doesn't end in one: what follows " in " must be a note, so "Violin in scordatura" gives
+    // `nil`.
+    //
+    internal static func keyWithoutPitch(for name: String) -> String? {
+        let base = baseName(of: name)
+        let pitch = Array(normalized(String(name.dropFirst(base.count + " in ".count))))
+
+        guard let letter = pitch.first,
+              letters.contains(letter),
+              pitch.dropFirst().isEmpty || pitch.dropFirst() == ["♭"] || pitch.dropFirst() == ["♯"]
+        else { return nil }
+
+        return normalized(base)
+    }
+
     internal static func normalized(_ name: String) -> String {
         let folded = name
             .folding(options: [.caseInsensitive, .diacriticInsensitive],

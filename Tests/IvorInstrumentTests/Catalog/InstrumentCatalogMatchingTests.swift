@@ -11,6 +11,30 @@ struct InstrumentCatalogMatchingTests {
 
 extension InstrumentCatalogMatchingTests {
     @Test
+    func agrees_exact() throws {
+        let transposition = try makeTransposition("-m3")
+        let transposing = Instrument.Profile(transposition: transposition)
+
+        #expect(InstrumentCatalog.agrees(transposing, with: .exact(transposition)))
+        #expect(try !InstrumentCatalog.agrees(transposing, with: .exact(makeTransposition("-M2"))))
+        #expect(!InstrumentCatalog.agrees(transposing, with: .exact(nil)))
+        #expect(InstrumentCatalog.agrees(Instrument.Profile(), with: .exact(nil)))
+        #expect(!InstrumentCatalog.agrees(Instrument.Profile(), with: .exact(transposition)))
+    }
+
+    @Test
+    func agrees_pitchClass() throws {
+        let transposing = try Instrument.Profile(transposition: makeTransposition("-m3"))
+        let pitchClassA = try PitchClass(stringValue: "A")
+        let pitchClassC = try PitchClass(stringValue: "C")
+
+        #expect(InstrumentCatalog.agrees(transposing, with: .pitchClass(pitchClassA)))
+        #expect(!InstrumentCatalog.agrees(transposing, with: .pitchClass(pitchClassC)))
+        #expect(InstrumentCatalog.agrees(Instrument.Profile(), with: .pitchClass(pitchClassC)))
+        #expect(!InstrumentCatalog.agrees(Instrument.Profile(), with: .pitchClass(pitchClassA)))
+    }
+
+    @Test
     func alternativeNames() {
         #expect(match("Clar.") == "clarinet-in-b-flat")
         #expect(match("Trb.") == "trombone")
@@ -48,6 +72,19 @@ extension InstrumentCatalogMatchingTests {
     @Test
     func hintRulingOutAll() throws {
         #expect(try match("Violin", hint: .exact(makeTransposition("-M2"))) == nil)
+    }
+
+    @Test(arguments: [("voice", true),
+                      ("voice.tenor", true),
+                      ("voice.vocals", true),
+                      ("voices", false),
+                      ("synth.voice", false),
+                      ("strings.violin", false)])
+    func isVoice(stringValue: String,
+                 expected: Bool) throws {
+        let soundID = try #require(Instrument.SoundID(stringValue: stringValue))
+
+        #expect(InstrumentCatalog.isVoice(soundID) == expected)
     }
 
     @Test
