@@ -44,7 +44,7 @@ extension HarpPedalRulesTests {
 
     @Test
     func defaultWireStringTop() {
-        #expect(HarpPedalRules.defaultWireStringTop == .f2)
+        #expect(HarpPedalRules.defaultWireStringTop == .g2)
     }
 
     @Test

@@ -8,9 +8,11 @@ private import XestiTools
 /// The thresholds the harp pedal checks use: how long pedal changes take, and how long the strings
 /// ring, the bass wire strings longest.
 ///
-/// The defaults come from Kondonassis, *The Composer’s Guide to Writing Well for the Modern
-/// Harp*, which states its timing rules in seconds. Players and harps differ, so each threshold
-/// can be changed, and a pedal harp’s definition can carry its own (see
+/// The default times come from Kondonassis, *The Composer’s Guide to Writing Well for the Modern
+/// Harp*, which gives its timing rules in beats at ♩ = 60, and so in seconds. The exception is
+/// ``gutRingTime``: the book gives no time for gut and nylon strings, so its default is an
+/// estimate. The default ``wireStringTop`` comes from harp string charts. Players and harps
+/// differ, so each threshold can be changed, and a pedal harp’s definition can carry its own (see
 /// ``Instrument/Profile/harpPedalRules``).
 public struct HarpPedalRules {
 
@@ -29,7 +31,7 @@ public struct HarpPedalRules {
     /// - Parameter wireRingTime:   How long a bass wire string rings after it’s played, during
     ///                             which its letter’s pedal shouldn’t move. Defaults to 11
     ///                             seconds.
-    /// - Parameter wireStringTop:  The highest bass wire string. Defaults to F2.
+    /// - Parameter wireStringTop:  The highest bass wire string. Defaults to G2.
     public init(changeTime: PositiveDuration<WallDuration> = Self.defaultChangeTime,
                 samePedalTime: PositiveDuration<WallDuration> = Self.defaultSamePedalTime,
                 gutRingTime: PositiveDuration<WallDuration> = Self.defaultGutRingTime,
@@ -77,18 +79,19 @@ extension HarpPedalRules {
     /// The default least time between two changes by one foot: 3 seconds.
     public static let defaultChangeTime = Self._seconds(3)
 
-    /// The default time a gut or nylon string rings: 4 seconds.
+    /// The default time a gut or nylon string rings: 4 seconds, an estimate.
     public static let defaultGutRingTime = Self._seconds(4)
 
     /// The default least time between two changes by one foot that each move only the same
     /// pedal: 1 second.
     public static let defaultSamePedalTime = Self._seconds(1)
 
-    /// The default time a bass wire string rings: 11 seconds.
+    /// The default time a bass wire string rings: 11 seconds, the 3 between any two changes and the
+    /// 8 more that the book asks for. The string can sound for longer.
     public static let defaultWireRingTime = Self._seconds(11)
 
-    /// The default highest bass wire string: F2.
-    public static let defaultWireStringTop = Pitch.f2
+    /// The default highest bass wire string: G2, as harps are commonly strung.
+    public static let defaultWireStringTop = Pitch.g2
 
     // MARK: Private Type Methods
 
