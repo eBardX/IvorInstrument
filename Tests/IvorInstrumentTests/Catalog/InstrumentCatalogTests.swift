@@ -86,6 +86,23 @@ extension InstrumentCatalogTests {
     }
 
     @Test
+    func entries_haveNoChangeTime() {
+        #expect(InstrumentCatalog.entries.allSatisfy { $0.profile.changeTime == nil })
+    }
+
+    @Test
+    func entries_maximumPolyphony() {
+        let families = Dictionary(grouping: InstrumentCatalog.entries, by: \.profile.family).mapValues { Set($0.map(\.catalogID.stringValue)) }
+
+        #expect(catalogIDs(maximumPolyphony: 1) == [.brass, .voice, .woodwind].reduce(into: []) { $0.formUnion(families[$1] ?? []) })
+        #expect(catalogIDs(maximumPolyphony: 2) == families[.bowedString])
+        #expect(catalogIDs(maximumPolyphony: 6) == ["guitar"])
+        #expect(catalogIDs(maximumPolyphony: 8) == ["harp"])
+        #expect(catalogIDs(maximumPolyphony: 10) == ["celesta", "piano"])
+        #expect(catalogIDs(maximumPolyphony: nil) == families[.percussion]?.union(["organ"]))
+    }
+
+    @Test
     func entries_namesAreNormalized() {
         for entry in InstrumentCatalog.entries {
             #expect(entry.name == entry.name.trimmingCharacters(in: .whitespacesAndNewlines), "\(entry.catalogID)")
@@ -196,7 +213,7 @@ extension InstrumentCatalogTests {
         let copy = try staleCopy(edited: false)
         let update = try #require(InstrumentCatalog.pendingUpdate(for: copy))
 
-        #expect(update.entry == .clarinetInBFlat)
+        #expect(update.source == .catalog(.clarinetInBFlat))
         #expect(update.changedFields == [.transposition])
         #expect(!update.isEdited)
     }

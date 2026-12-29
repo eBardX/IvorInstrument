@@ -1,5 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
+internal import XestiTools
+
 extension InstrumentCatalog {
 
     // MARK: Public Nested Types
@@ -41,7 +43,7 @@ extension InstrumentCatalog {
         // Catalog data is written in code, so an invalid value is a programmer error, which the
         // catalog's tests catch; it traps rather than failing quietly. Unlike a profile's, an
         // entry's pedals default to none: most instruments have none, so only those that do say
-        // so.
+        // so. Without a polyphony of its own, an entry has its family's.
         //
         internal init(catalogID: String,
                       name: String,
@@ -55,6 +57,7 @@ extension InstrumentCatalog {
                       clefs: [Instrument.Clef],
                       pedals: Set<Pedal> = [],
                       isPedalHarp: Bool = false,
+                      maximumPolyphony: Instrument.Polyphony? = nil,
                       isPrimary: Bool = false) {
             // swiftlint:disable force_try force_unwrapping
             self.alternativeNames = alternativeNames
@@ -68,7 +71,8 @@ extension InstrumentCatalog {
                                               ranges: ranges.map { try! Self._parseRanges($0) },
                                               clefs: clefs,
                                               pedals: pedals,
-                                              isPedalHarp: isPedalHarp)
+                                              isPedalHarp: isPedalHarp,
+                                              maximumPolyphony: maximumPolyphony ?? Self._maximumPolyphony(of: family))
             self.shortName = shortName
             // swiftlint:enable force_try force_unwrapping
         }
@@ -123,6 +127,27 @@ extension InstrumentCatalog.Entry {
     }
 
     // MARK: Private Type Methods
+
+    //
+    // The most notes a player can sound at once on any instrument of a family; `nil` where there's
+    // no limit, or the instruments differ.
+    //
+    private static func _maximumPolyphony(of family: Instrument.Family) -> Instrument.Polyphony? {
+        switch family {
+        case .bowedString:
+            2
+
+        case .brass,
+             .voice,
+             .woodwind:
+            1
+
+        case .keyboard,
+             .percussion,
+             .pluckedString:
+            nil
+        }
+    }
 
     //
     // Ranges in the catalog's compact form: the possible, professional and amateur spans,

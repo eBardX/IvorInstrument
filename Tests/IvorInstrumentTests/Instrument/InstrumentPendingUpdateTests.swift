@@ -4,12 +4,12 @@
 import Testing
 import XestiTools
 
-struct InstrumentCatalogPendingUpdateTests {
+struct InstrumentPendingUpdateTests {
 }
 
 // MARK: -
 
-extension InstrumentCatalogPendingUpdateTests {
+extension InstrumentPendingUpdateTests {
     @Test
     func equality() throws {
         let update1 = try #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false)))
@@ -22,9 +22,9 @@ extension InstrumentCatalogPendingUpdateTests {
 
     @Test
     func hashable() throws {
-        let updates: Set<InstrumentCatalog.PendingUpdate> = try [#require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false))),
-                                                                 #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false))),
-                                                                 #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: true)))]
+        let updates: Set<Instrument.PendingUpdate> = try [#require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false))),
+                                                          #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false))),
+                                                          #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: true)))]
 
         #expect(updates.count == 2)
     }
@@ -45,7 +45,7 @@ extension InstrumentCatalogPendingUpdateTests {
 
         let update = try #require(InstrumentCatalog.pendingUpdate(for: copy))
 
-        #expect(update.entry == .harp)
+        #expect(update.source == .catalog(.harp))
         #expect(update.changedFields == [.ranges, .isPedalHarp])
         #expect(!update.isEdited)
     }
@@ -54,7 +54,7 @@ extension InstrumentCatalogPendingUpdateTests {
     func properties_editedCopy() throws {
         let update = try #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: true)))
 
-        #expect(update.entry == .clarinetInBFlat)
+        #expect(update.source == .catalog(.clarinetInBFlat))
         #expect(update.changedFields == [.transposition])
         #expect(update.isEdited)
     }
@@ -63,7 +63,7 @@ extension InstrumentCatalogPendingUpdateTests {
     func properties_uneditedCopy() throws {
         let update = try #require(InstrumentCatalog.pendingUpdate(for: staleCopy(edited: false)))
 
-        #expect(update.entry == .clarinetInBFlat)
+        #expect(update.source == .catalog(.clarinetInBFlat))
         #expect(update.changedFields == [.transposition])
         #expect(!update.isEdited)
     }

@@ -117,8 +117,8 @@ restates her article; the limits are read from its staff pictures.
 - **Nylon:** she starts it at D6, where the charts start it at F6. Her registers follow the sound, so
   they needn't match the materials exactly.
 - **Ring times:** she gives no seconds above the wires, but three clearly different lengths: long
-  (A2–C4), moderate (D4–C6) and very short (D6–G7). So one gut and nylon time can't suit all three:
-  4 s is probably least wrong in the middle, and too long at the top.
+  (A2–C4), moderate (D4–C6) and very short (D6–G7). Ivor gives each its own
+  [estimate](#gut-and-nylon-strings-4-2-and-1-seconds-estimates).
 - **Not checked:** Ivor has no check for long right-hand passages in the low register, dense writing
   in the mid-low, or big leaps between registers.
 
@@ -184,17 +184,24 @@ seconds through the work's tempo map before checking them. A change that's easy 
   **(Ivor)** Playback uses it as the ring time all the same, so wire strings stop sooner there
   than on a real harp.
 
-### Gut and nylon strings: 4 seconds (estimate)
+### Gut and nylon strings: 4, 2 and 1 seconds (estimates)
 
-- **The 4 s is a guess, not the book's.** Ivor warns when a pedal moves under 4 s after a
-  gut or nylon string of its letter was played (`gutRingTime`), with the same exceptions as
-  for wire strings. The book names zinging as a risk for any vibrating string, but gives a
-  time only for wire strings. The 4 s has no source and hasn't been measured or tried with a
-  harpist.
-- **One value covers every string above the wire range,** though high strings die away
-  much sooner than those just above G2 (see [Registers](#registers)).
-- It decides more than the warning: where the pedaler puts changes (though it weighs less
-  there than the other warnings), which strings get muffles, and how long they ring in
+- **These are guesses, not the book's.** Ivor warns when a pedal moves too soon after a gut or
+  nylon string of its letter was played, with the same exceptions as for wire strings. The book
+  names zinging as a risk for any vibrating string, but gives a time only for wire strings.
+- **Each register has its own time,** since high strings die away much sooner than those just above
+  G2 (see [Registers](#registers)):
+
+  | Register | Strings | Kuntz | [VSL](https://www.vsl.co.at/academy/strings/harp) | Ivor | Setting |
+  |---|---|---|---|---|---|
+  | Mid-low | A2–C4 | Long | 4–5 s for a low note | 4 s | `midLowRingTime` |
+  | Mid | D4–C6 | Moderate | 1–2 s | 2 s | `midRingTime` |
+  | High | D6–G7 | Very short | "Short" | 1 s | `highRingTime` |
+
+- **What counts** is when a moving pedal stops being heard, not when the string falls silent. VSL
+  doesn't say how it judged its times. None of Ivor's have been tried with a harpist.
+- They decide more than the warning: where the pedaler puts changes (though it weighs these
+  less than the other warnings), which strings get muffles, and how long they ring in
   playback.
 
 ### Don't change pedals relentlessly (book, p. 22 and p. 29)
@@ -375,8 +382,12 @@ Mastery](https://www.harpmastery.com/blog/Episode-181) names all three):
 **To ask for flat,** put a square bracket before the chord, or write "non arp." and cancel it with
 "ord." (Timbre and Orchestration).
 
-**(Ivor)** Playback plays an unmarked chord flat, and a marked roll with its **first** note on the
-beat unless told otherwise. A MusicXML non-arpeggio bracket is dropped on import.
+**(Ivor)** Playback rolls an unmarked chord of three notes or more **lightly:** upward, with its
+**first** note on the beat, a quarter as far apart as a marked roll's notes and so at most 15 ms. The
+speed is a guess. A work or part can choose flat, or another speed, in its rules. The score gains no
+sign, and the checks still see the chord as written. A marked roll also has its first note on the beat
+unless told otherwise. A non-arpeggio bracket, imported from MusicXML or added in Ivor, keeps its
+chord flat.
 
 ### A hand's span
 
@@ -427,15 +438,18 @@ hand can reach, the bass wire strings first, and leaves the warning for the rest
 | Change too soon after the same foot's last | Warning | 3 s | book |
 | The same, when both move only the same pedal | Warning | 1 s | book (3 − 2) |
 | Pedal moved while a bass wire string of its letter rings | Warning | 11 s | book (3 + 8) |
-| Pedal moved while a gut or nylon string of its letter rings | Warning | 4 s | estimate |
+| Pedal moved while a gut or nylon string of its letter rings | Warning | 4 s to C4, 2 s to C6, 1 s above | estimate |
 
 The top of the wire range (G2 by default, from the charts) and the times are settings on each pedal
 harp, since the book admits that players differ (p. 21) and harps do too.
 
 ## Open questions
 
-- **Gut and nylon ring time:** what should replace the 4 s? Kuntz's registers suggest three times,
-  not one: long for A2–C4, moderate for D4–C6 and very short for D6–G7. Judge the seconds by ear,
-  with a harpist or from recordings.
+- **Gut and nylon ring times:** are 4, 2 and 1 s right? With a harpist, play one string from each
+  register, move its pedal after 1 second, then 2, and so on, and note when the bend can no longer
+  be heard.
 - **A hand's stretch:** is it less for muffling than the tenth it is for playing?
 - **Cracked chords:** how fast is the roll, and does its first or last note fall on the beat?
+- **Harmonics:** which strings give usable ones, how many can one hand play at once, and do they
+  ring for less time than the open string? Ivor plays any harp note marked as one an octave up, with
+  its string's ring time.

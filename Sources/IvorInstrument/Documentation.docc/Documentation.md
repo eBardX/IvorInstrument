@@ -13,9 +13,10 @@ what each one is called, which family it belongs to, the MusicXML standard sound
 corresponds to, the General MIDI program it sounds as by default, for a transposing
 instrument the interval it sounds from its written pitch, the pitches it can play, the
 clefs its music is written in (``Instrument/Clef``), the pedals and footswitches it has
-(``Pedal``), and whether it’s a pedal harp. A built-in catalog holds definitions of common
-orchestral, band, keyboard, plucked-string, vocal and pitched-percussion instruments, ready
-to be copied into a work.
+(``Pedal``), the most notes one player can sound at once (``Instrument/Polyphony``), and
+whether it’s a pedal harp. A built-in catalog holds definitions of common orchestral, band,
+keyboard, plucked-string, vocal and pitched-percussion instruments, ready to be copied into a
+work.
 
 It also holds the value types that describe a pedal harp: its strings, pedal settings,
 muffles, and the thresholds used to check pedaling.
@@ -109,8 +110,9 @@ the entries that agree with whatever the file says about transposition, and sett
 the entry marked primary. A copy of the matched entry is made with
 ``Instrument/init(copying:name:shortName:)``, keeping the file’s labels.
 
-``InstrumentMatcher`` does the same for a list of the user’s own definitions, by name
-and short name only, so that they can be tried before the catalog.
+``InstrumentMatcher`` does the same for the entries of the user’s own library, by name and
+short name only, so that they can be tried before the catalog. When several match equally well,
+``InstrumentMatcher/matches(names:soundID:transposition:isChoral:)`` lists them, to choose from.
 
 ### Updating copies
 
@@ -118,6 +120,18 @@ When the catalog changes an entry, ``InstrumentCatalog/pendingUpdate(for:)`` rep
 copy of it would take up. ``Instrument/replaceProfile(from:)`` takes the entry’s profile,
 discarding any edits; ``Instrument/refreshSnapshot(from:)`` keeps the copy’s own profile and
 stops reporting the change.
+
+### Copies of library definitions
+
+An app can keep a library of the user’s own definitions, giving each a
+``Instrument/LibraryID``. ``Instrument/LibraryEntry/instrument()`` makes a copy that follows
+the library: its ``Instrument/origin`` names the library entry, and only records the catalog
+entry behind it, if there is one. ``Instrument/LibraryEntry/pendingUpdate(for:)`` reports what
+the library has changed since, and a copy takes it up, or not, as it does the catalog’s changes.
+
+To save a definition to the library, keep what ``Instrument/forLibrary(copiedFrom:)`` returns,
+which follows the catalog again, and then make the definition it came from a copy of the new
+entry with ``Instrument/link(to:)``.
 
 ## Topics
 
@@ -130,6 +144,7 @@ stops reporting the change.
 - ``Instrument/SoundID``
 - ``Instrument/Transposition``
 - ``Instrument/Clef``
+- ``Instrument/Polyphony``
 - ``Pedal``
 
 ### Ranges
@@ -146,7 +161,13 @@ stops reporting the change.
 - ``Instrument/CatalogID``
 - ``Instrument/Origin``
 - ``InstrumentCatalog/TranspositionHint``
-- ``InstrumentCatalog/PendingUpdate``
+- ``Instrument/PendingUpdate``
+- ``Instrument/Source``
+
+### The user’s library
+
+- ``Instrument/LibraryEntry``
+- ``Instrument/LibraryID``
 - ``InstrumentMatcher``
 
 ### Harps

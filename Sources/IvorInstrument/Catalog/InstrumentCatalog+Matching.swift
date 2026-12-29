@@ -63,7 +63,7 @@ extension InstrumentCatalog {
     /// - Parameter transposition:  What the file says about the instrument’s transposition, or
     ///                             `nil` if it says nothing.
     /// - Parameter isChoral:       Whether the work looks choral, which lets voices match by
-    ///                             name.
+    ///                             name. Defaults to `false`.
     ///
     /// - Returns:  The matching entry, or `nil` if none matches or several match equally well.
     public static func match(names: [String],

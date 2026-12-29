@@ -11,11 +11,13 @@ struct InstrumentProfileFieldTests {
 extension InstrumentProfileFieldTests {
     @Test
     func allCases() {
-        #expect(Instrument.Profile.Field.allCases == [.clefs,
+        #expect(Instrument.Profile.Field.allCases == [.changeTime,
+                                                      .clefs,
                                                       .defaultProgram,
                                                       .family,
                                                       .harpPedalRules,
                                                       .isPedalHarp,
+                                                      .maximumPolyphony,
                                                       .pedals,
                                                       .ranges,
                                                       .soundID,
@@ -24,6 +26,6 @@ extension InstrumentProfileFieldTests {
 
     @Test
     func hashable() {
-        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 9)
+        #expect(Set(Instrument.Profile.Field.allCases + Instrument.Profile.Field.allCases).count == 11)
     }
 }

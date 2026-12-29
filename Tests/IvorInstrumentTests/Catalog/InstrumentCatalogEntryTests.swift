@@ -24,7 +24,8 @@ extension InstrumentCatalogEntryTests {
                                                         transposition: makeTransposition("-M2"),
                                                         ranges: makeRanges("E3...C7 | E3...A6 | E3...C6"),
                                                         clefs: [.treble],
-                                                        pedals: []))
+                                                        pedals: [],
+                                                        maximumPolyphony: 1))
     }
 
     @Test

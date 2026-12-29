@@ -16,9 +16,9 @@ public struct InstrumentMatcher {
 
     /// Creates a matcher.
     ///
-    /// - Parameter instruments:    The definitions to match, in any order.
-    public init(instruments: [Instrument]) {
-        self.candidates = instruments.map(Candidate.init)
+    /// - Parameter library:    The entries of the user’s library to match, in any order.
+    public init(library: [Instrument.LibraryEntry]) {
+        self.candidates = library.map(Candidate.init)
     }
 
     // MARK: Private Nested Types
@@ -27,8 +27,10 @@ public struct InstrumentMatcher {
 
         // MARK: Fileprivate Initializers
 
-        fileprivate init(_ instrument: Instrument) {
-            self.instrument = instrument
+        fileprivate init(_ entry: Instrument.LibraryEntry) {
+            let instrument = entry.definition
+
+            self.entry = entry
             self.keys = Set(([instrument.name] + (instrument.shortName.map { [$0] } ?? []))
                 .map(InstrumentCatalog.NameNormalizer.normalized))
             self.keyWithoutPitch = InstrumentCatalog.NameNormalizer.keyWithoutPitch(for: instrument.name)
@@ -36,7 +38,7 @@ public struct InstrumentMatcher {
 
         // MARK: Fileprivate Instance Properties
 
-        fileprivate let instrument: Instrument
+        fileprivate let entry: Instrument.LibraryEntry
         fileprivate let keys: Set<String>
         fileprivate let keyWithoutPitch: String?
     }
@@ -52,7 +54,36 @@ extension InstrumentMatcher {
 
     // MARK: Public Instance Methods
 
-    /// Returns the definition an imported instrument corresponds to, if exactly one does.
+    /// Returns the library entry an imported instrument corresponds to, if exactly one does.
+    ///
+    /// It’s the one that ``matches(names:soundID:transposition:isChoral:)`` returns, unless that
+    /// returns several.
+    ///
+    /// - Parameter names:          The names the file gives the instrument, most telling
+    ///                             first.
+    /// - Parameter soundID:        The instrument’s sound ID in the file, or `nil` for none.
+    /// - Parameter transposition:  What the file says about the instrument’s transposition, or
+    ///                             `nil` if it says nothing.
+    /// - Parameter isChoral:       Whether the work looks choral (see
+    ///                             ``InstrumentCatalog/looksChoral(_:)``), which lets voices
+    ///                             match. Defaults to `false`.
+    ///
+    /// - Returns:  The matching entry, or `nil` if none matches or several match equally
+    ///             well.
+    public func match(names: [String],
+                      soundID: Instrument.SoundID?,
+                      transposition: InstrumentCatalog.TranspositionHint?,
+                      isChoral: Bool = false) -> Instrument.LibraryEntry? {
+        let matches = matches(names: names,
+                              soundID: soundID,
+                              transposition: transposition,
+                              isChoral: isChoral)
+
+        return matches.count == 1 ? matches[0] : nil
+    }
+
+    /// Returns every library entry that matches an imported instrument best: one, or several
+    /// that match equally well, for the user to choose from.
     ///
     /// Only definitions that agree with `transposition` are considered. A voice is considered
     /// only when the sound ID is a voice’s or the work looks choral, and with a voice’s sound
@@ -72,17 +103,16 @@ extension InstrumentMatcher {
     ///                             `nil` if it says nothing.
     /// - Parameter isChoral:       Whether the work looks choral (see
     ///                             ``InstrumentCatalog/looksChoral(_:)``), which lets voices
-    ///                             match.
+    ///                             match. Defaults to `false`.
     ///
-    /// - Returns:  The matching definition, or `nil` if none matches or several match equally
-    ///             well.
-    public func match(names: [String],
-                      soundID: Instrument.SoundID?,
-                      transposition: InstrumentCatalog.TranspositionHint?,
-                      isChoral: Bool = false) -> Instrument? {
+    /// - Returns:  The matching entries, in the library’s order; empty if none matches.
+    public func matches(names: [String],
+                        soundID: Instrument.SoundID?,
+                        transposition: InstrumentCatalog.TranspositionHint?,
+                        isChoral: Bool = false) -> [Instrument.LibraryEntry] {
         let isVoice = soundID.map(InstrumentCatalog.isVoice) ?? false
         let eligible = candidates.filter { candidate in
-            let profile = candidate.instrument.profile
+            let profile = candidate.entry.definition.profile
 
             guard profile.family == .voice ? isVoice || isChoral : !isVoice
             else { return false }
@@ -91,18 +121,18 @@ extension InstrumentMatcher {
         }
 
         guard !eligible.isEmpty
-        else { return nil }
+        else { return [] }
 
         for name in names {
             let matches = Self._matches(for: name,
                                         among: eligible)
 
             if !matches.isEmpty {
-                return matches.count == 1 ? matches[0].instrument : nil
+                return matches.map(\.entry)
             }
         }
 
-        return nil
+        return []
     }
 
     // MARK: Private Type Methods
@@ -113,7 +143,7 @@ extension InstrumentMatcher {
     //
     private static func _matches(for name: String,
                                  among candidates: [Candidate]) -> [Candidate] {
-        let exact = candidates.filter { $0.instrument.name == name }
+        let exact = candidates.filter { $0.entry.definition.name == name }
 
         guard exact.isEmpty
         else { return exact }

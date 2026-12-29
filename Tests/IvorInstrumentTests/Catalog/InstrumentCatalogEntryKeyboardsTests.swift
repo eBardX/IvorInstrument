@@ -23,7 +23,8 @@ extension InstrumentCatalogEntryKeyboardsTests {
                                                         transposition: makeTransposition("+P8"),
                                                         ranges: makeRanges("C3...C7"),
                                                         clefs: [.treble, .bass],
-                                                        pedals: [.sustain]))
+                                                        pedals: [.sustain],
+                                                        maximumPolyphony: 10))
     }
 
     @Test

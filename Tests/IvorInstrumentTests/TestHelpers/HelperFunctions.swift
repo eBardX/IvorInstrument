@@ -9,6 +9,12 @@ import XestiTools
 
 // MARK: -
 
+internal func catalogIDs(maximumPolyphony: Instrument.Polyphony?) -> Set<String> {
+    Set(InstrumentCatalog.entries
+        .filter { $0.profile.maximumPolyphony == maximumPolyphony }
+        .map(\.catalogID.stringValue))
+}
+
 internal func codingRoundTrip<Value: Codable>(_ value: Value) throws -> Value {
     try JSONDecoder().decode(Value.self, from: JSONEncoder().encode(value))
 }
@@ -24,6 +30,11 @@ internal func encodedJSON(_ value: some Encodable) throws -> String {
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
 
     return try #require(String(bytes: encoder.encode(value), encoding: .utf8))
+}
+
+internal func libraryEntry(_ instrument: Instrument) -> Instrument.LibraryEntry {
+    Instrument.LibraryEntry(libraryID: "library-1",
+                            definition: instrument)
 }
 
 internal func major(_ fifths: Int) throws -> Key {
@@ -66,10 +77,10 @@ internal func match(_ names: String...,
                     soundID: Instrument.SoundID? = nil,
                     hint: InstrumentCatalog.TranspositionHint? = nil,
                     isChoral: Bool = false) -> String? {
-    InstrumentMatcher(instruments: library).match(names: names,
-                                                  soundID: soundID,
-                                                  transposition: hint,
-                                                  isChoral: isChoral)?.name
+    InstrumentMatcher(library: library.map(libraryEntry)).match(names: names,
+                                                                soundID: soundID,
+                                                                transposition: hint,
+                                                                isChoral: isChoral)?.definition.name
 }
 
 internal func match(_ names: String...,
@@ -80,6 +91,13 @@ internal func match(_ names: String...,
                             soundID: soundID,
                             transposition: hint,
                             isChoral: isChoral)?.catalogID.stringValue
+}
+
+internal func matchingNames(_ name: String,
+                            in library: [Instrument]) -> [String] {
+    InstrumentMatcher(library: library.map(libraryEntry)).matches(names: [name],
+                                                                  soundID: nil,
+                                                                  transposition: nil).map(\.definition.name)
 }
 
 // The pitch of this letter and accidental in octave 4.

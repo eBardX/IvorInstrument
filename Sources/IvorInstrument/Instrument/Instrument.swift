@@ -6,8 +6,9 @@ private import XestiTools
 /// its ``profile`` holds.
 ///
 /// A definition is a plain value. A work holds its own copies, so changing one never affects
-/// another work. A copy made from ``InstrumentCatalog`` records where it came from in its
-/// ``origin``, so that later changes to the copy, or to the catalog, can be detected.
+/// another work. A copy made from ``InstrumentCatalog``, or from the user’s own library, records
+/// where it came from in its ``origin``, so that later changes to the copy, or to what it was
+/// copied from, can be detected.
 ///
 /// The name and short name are labels: they never count as an edit (see ``isEdited``).
 public struct Instrument {
@@ -39,7 +40,8 @@ public struct Instrument {
     /// To change it, use ``rename(to:)``.
     public private(set) var name: String
 
-    /// Where this definition was copied from, or `nil` if it wasn’t copied from the catalog.
+    /// Where this definition was copied from, or `nil` if it wasn’t copied from the catalog or a
+    /// library.
     public internal(set) var origin: Origin?
 
     /// The facts about the instrument.
@@ -80,7 +82,7 @@ extension Instrument {
     // MARK: Public Instance Properties
 
     /// A Boolean value indicating whether this definition’s profile differs from the catalog
-    /// entry it was copied from, as that entry was when copied.
+    /// or library entry it was copied from, as that entry was when copied.
     ///
     /// Always `false` for a definition with no ``origin``. Renaming a copy, or changing its
     /// short name, doesn’t make it edited.

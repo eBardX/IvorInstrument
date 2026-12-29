@@ -23,7 +23,8 @@ extension InstrumentCatalogEntryVoicesTests {
                                                         transposition: makeTransposition("-P8"),
                                                         ranges: makeRanges("B♭3...D6 | C4...C6 | D4...G5"),
                                                         clefs: [.treble8vb],
-                                                        pedals: []))
+                                                        pedals: [],
+                                                        maximumPolyphony: 1))
     }
 
     @Test

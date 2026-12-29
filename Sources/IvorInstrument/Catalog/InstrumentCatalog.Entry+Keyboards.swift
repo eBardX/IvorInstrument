@@ -1,5 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
+internal import XestiTools
+
 extension InstrumentCatalog.Entry {
 
     // MARK: Public Type Properties
@@ -16,7 +18,8 @@ extension InstrumentCatalog.Entry {
                                      transposition: "+P8",
                                      ranges: "C3...C7",
                                      clefs: [.treble, .bass],
-                                     pedals: [.sustain])
+                                     pedals: [.sustain],
+                                     maximumPolyphony: 10)
 
     /// Organ (`organ`), sounding as General MIDI program 20 (Church Organ) by default.
     ///
@@ -43,7 +46,8 @@ extension InstrumentCatalog.Entry {
                                    program: 1,
                                    ranges: "A0...C8",
                                    clefs: [.treble, .bass],
-                                   pedals: [.sustain, .sostenuto, .soft])
+                                   pedals: [.sustain, .sostenuto, .soft],
+                                   maximumPolyphony: 10)
 
     // MARK: Internal Type Properties
 

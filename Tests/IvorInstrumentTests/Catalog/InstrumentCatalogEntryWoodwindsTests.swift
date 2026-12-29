@@ -23,7 +23,8 @@ extension InstrumentCatalogEntryWoodwindsTests {
                                                         transposition: makeTransposition("-M9"),
                                                         ranges: makeRanges("C3...G6 | C3...E6 | E♭3...C6"),
                                                         clefs: [.treble],
-                                                        pedals: []))
+                                                        pedals: [],
+                                                        maximumPolyphony: 1))
     }
 
     @Test

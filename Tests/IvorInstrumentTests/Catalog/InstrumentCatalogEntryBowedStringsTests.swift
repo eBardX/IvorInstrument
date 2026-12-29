@@ -40,6 +40,7 @@ extension InstrumentCatalogEntryBowedStringsTests {
                                                         transposition: makeTransposition("-P8"),
                                                         ranges: makeRanges("E2...G5 | E2...D5 | E2...E4"),
                                                         clefs: [.bass, .tenor, .treble],
-                                                        pedals: []))
+                                                        pedals: [],
+                                                        maximumPolyphony: 2))
     }
 }

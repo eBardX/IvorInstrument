@@ -1,5 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
+public import IvorTiming
+
 extension Instrument {
 
     // MARK: Public Nested Types
@@ -7,10 +9,10 @@ extension Instrument {
     /// The facts about an instrument: everything in its definition except its name and short
     /// name.
     ///
-    /// These are the fields that count when deciding whether a copy of a catalog entry has been
-    /// edited, or whether the catalog entry has changed since it was copied (see
-    /// ``Instrument/isEdited`` and ``InstrumentCatalog/hasChanged(_:)``). An empty profile
-    /// describes an unconstrained instrument, such as ``Instrument/vanilla``.
+    /// These are the fields that count when deciding whether a copy of a catalog or library entry
+    /// has been edited, or whether the entry has changed since it was copied (see
+    /// ``Instrument/isEdited`` and ``Instrument/PendingUpdate``). An empty profile describes an
+    /// unconstrained instrument, such as ``Instrument/vanilla``.
     public struct Profile {
 
         // MARK: Public Initializers
@@ -38,6 +40,11 @@ extension Instrument {
         ///                             `false`.
         /// - Parameter harpPedalRules: The thresholds a pedal harp’s pedaling is checked
         ///                             against, or `nil` for the defaults. Defaults to `nil`.
+        /// - Parameter maximumPolyphony:   The most notes one player can sound at once, or `nil`
+        ///                             for no limit. Defaults to `nil`.
+        /// - Parameter changeTime:     How long a player needs to put down another instrument
+        ///                             and pick this one up, or `nil` for no time of its own.
+        ///                             Defaults to `nil`.
         public init(family: Family? = nil,
                     soundID: SoundID? = nil,
                     defaultProgram: DefaultProgram? = nil,
@@ -46,12 +53,16 @@ extension Instrument {
                     clefs: [Clef] = [],
                     pedals: Set<Pedal> = Self.allPedals,
                     isPedalHarp: Bool = false,
-                    harpPedalRules: HarpPedalRules? = nil) {
+                    harpPedalRules: HarpPedalRules? = nil,
+                    maximumPolyphony: Polyphony? = nil,
+                    changeTime: PositiveDuration<WallDuration>? = nil) {
+            self.changeTime = changeTime
             self.clefs = clefs
             self.defaultProgram = defaultProgram
             self.family = family
             self.harpPedalRules = harpPedalRules
             self.isPedalHarp = isPedalHarp
+            self.maximumPolyphony = maximumPolyphony
             self.pedals = pedals
             self.ranges = ranges
             self.soundID = soundID
@@ -59,6 +70,10 @@ extension Instrument {
         }
 
         // MARK: Public Instance Properties
+
+        /// How long a player needs to put down another instrument and pick this one up, or `nil`
+        /// for no time of its own. No catalog entry sets it.
+        public var changeTime: PositiveDuration<WallDuration>?
 
         /// The clefs the instrument’s music is written in, most preferred first, with none
         /// twice; empty if none is known.
@@ -83,6 +98,14 @@ extension Instrument {
         /// A Boolean value indicating whether the instrument is a pedal harp, whose strings are
         /// set by pedals (see ``HarpPedals``).
         public var isPedalHarp: Bool
+
+        /// The most notes one player can sound at once on the instrument, or `nil` for no limit,
+        /// as an unconstrained instrument, an organ or a set of drums has.
+        ///
+        /// A wind instrument’s is 1. A bowed string’s is 2: a bow holds two strings, and chords
+        /// of three or four are rolled across them. A pedal harp’s is the most strings its
+        /// player plucks at once.
+        public var maximumPolyphony: Polyphony?
 
         /// The pedals and footswitches the instrument has: a piano’s sustain, sostenuto and soft
         /// pedals, say, or a vibraphone’s sustain, or none for a flute.
@@ -128,6 +151,8 @@ extension Instrument.Profile {
             && pedals == Self.allPedals
             && !isPedalHarp
             && harpPedalRules == nil
+            && maximumPolyphony == nil
+            && changeTime == nil
     }
 
     // MARK: Public Instance Methods
@@ -138,45 +163,19 @@ extension Instrument.Profile {
     ///
     /// - Returns:  The fields whose values differ; empty if the profiles are equal.
     public func differingFields(from other: Self) -> Set<Field> {
-        var fields: Set<Field> = []
+        let differences: [(field: Field, differs: Bool)] = [(.changeTime, changeTime != other.changeTime),
+                                                            (.clefs, clefs != other.clefs),
+                                                            (.defaultProgram, defaultProgram != other.defaultProgram),
+                                                            (.family, family != other.family),
+                                                            (.harpPedalRules, harpPedalRules != other.harpPedalRules),
+                                                            (.isPedalHarp, isPedalHarp != other.isPedalHarp),
+                                                            (.maximumPolyphony, maximumPolyphony != other.maximumPolyphony),
+                                                            (.pedals, pedals != other.pedals),
+                                                            (.ranges, ranges != other.ranges),
+                                                            (.soundID, soundID != other.soundID),
+                                                            (.transposition, transposition != other.transposition)]
 
-        if defaultProgram != other.defaultProgram {
-            fields.insert(.defaultProgram)
-        }
-
-        if family != other.family {
-            fields.insert(.family)
-        }
-
-        if soundID != other.soundID {
-            fields.insert(.soundID)
-        }
-
-        if transposition != other.transposition {
-            fields.insert(.transposition)
-        }
-
-        if ranges != other.ranges {
-            fields.insert(.ranges)
-        }
-
-        if clefs != other.clefs {
-            fields.insert(.clefs)
-        }
-
-        if pedals != other.pedals {
-            fields.insert(.pedals)
-        }
-
-        if isPedalHarp != other.isPedalHarp {
-            fields.insert(.isPedalHarp)
-        }
-
-        if harpPedalRules != other.harpPedalRules {
-            fields.insert(.harpPedalRules)
-        }
-
-        return fields
+        return Set(differences.filter(\.differs).map(\.field))
     }
 }
 
@@ -211,7 +210,11 @@ extension Instrument.Profile: Codable {
                       isPedalHarp: container.decodeIfPresent(Bool.self,
                                                              forKey: .isPedalHarp) ?? false,
                       harpPedalRules: container.decodeIfPresent(HarpPedalRules.self,
-                                                                forKey: .harpPedalRules))
+                                                                forKey: .harpPedalRules),
+                      maximumPolyphony: container.decodeIfPresent(Instrument.Polyphony.self,
+                                                                  forKey: .maximumPolyphony),
+                      changeTime: container.decodeIfPresent(PositiveDuration<WallDuration>.self,
+                                                            forKey: .changeTime))
     }
 
     // MARK: Public Instance Methods
@@ -264,16 +267,24 @@ extension Instrument.Profile: Codable {
 
         try container.encodeIfPresent(harpPedalRules,
                                       forKey: .harpPedalRules)
+
+        try container.encodeIfPresent(maximumPolyphony,
+                                      forKey: .maximumPolyphony)
+
+        try container.encodeIfPresent(changeTime,
+                                      forKey: .changeTime)
     }
 
     // MARK: Private Nested Types
 
     private enum CodingKeys: String, CodingKey {
+        case changeTime
         case clefs
         case defaultProgram
         case family
         case harpPedalRules
         case isPedalHarp
+        case maximumPolyphony
         case pedals
         case ranges
         case soundID

@@ -3,6 +3,7 @@
 @testable import IvorInstrument
 import IvorTuning
 import Testing
+import XestiTools
 
 struct InstrumentMatcherTests {
 }
@@ -51,12 +52,23 @@ extension InstrumentMatcherTests {
 
         violin.rename(to: "Baroque Violin")
 
-        let matched = InstrumentMatcher(instruments: [violin]).match(names: ["baroque violin 2"],
-                                                                     soundID: nil,
-                                                                     transposition: nil)
+        let matched = InstrumentMatcher(library: [libraryEntry(violin)]).match(names: ["baroque violin 2"],
+                                                                               soundID: nil,
+                                                                               transposition: nil)
 
-        #expect(matched == violin)
-        #expect(matched?.origin != nil)
+        #expect(matched?.definition == violin)
+        #expect(matched?.libraryID == "library-1")
+    }
+
+    @Test
+    func matches_listsEveryTie() throws {
+        let library = try [makeInstrument("Clarinet in B♭"),
+                           makeInstrument("Serpent"),
+                           makeInstrument("Clarinet in A")]
+
+        #expect(matchingNames("Clarinet", in: library) == ["Clarinet in B♭", "Clarinet in A"])
+        #expect(matchingNames("Serpent", in: library) == ["Serpent"])
+        #expect(matchingNames("Kazoo", in: library).isEmpty)
     }
 
     @Test

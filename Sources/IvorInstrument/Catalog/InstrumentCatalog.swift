@@ -57,27 +57,28 @@ extension InstrumentCatalog {
     /// - Parameter origin: The origin of the copy.
     ///
     /// - Returns:  `true` if the entry’s current profile differs from `origin`’s snapshot;
-    ///             `false` if it’s the same, or if the catalog no longer has the entry.
+    ///             `false` if it’s the same, if the catalog no longer has the entry, or if the
+    ///             copy follows the library instead (see ``Instrument/Origin/libraryID``).
     public static func hasChanged(_ origin: Instrument.Origin) -> Bool {
-        entry(origin.catalogID).map { $0.profile != origin.snapshot } ?? false
+        guard origin.libraryID == nil
+        else { return false }
+
+        return origin.catalogID.flatMap(entry).map { $0.profile != origin.snapshot } ?? false
     }
 
     /// Returns what updating a copy of a catalog entry would take up from the catalog.
     ///
     /// - Parameter instrument: The instrument definition.
     ///
-    /// - Returns:  The pending update, or `nil` if `instrument` isn’t a copy of a catalog entry,
-    ///             the catalog no longer has the entry, or the entry hasn’t changed since the
-    ///             copy was made or last updated (see ``hasChanged(_:)``).
-    public static func pendingUpdate(for instrument: Instrument) -> PendingUpdate? {
-        guard let origin = instrument.origin,
-              let entry = entry(origin.catalogID),
-              entry.profile != origin.snapshot
-        else { return nil }
-
-        return PendingUpdate(changedFields: origin.snapshot.differingFields(from: entry.profile),
-                             entry: entry,
-                             isEdited: instrument.isEdited)
+    /// - Returns:  The pending update, or `nil` if `instrument` isn’t a copy of a catalog entry
+    ///             (or is one by way of the library, which it follows instead), the catalog no
+    ///             longer has the entry, or the entry hasn’t changed since the copy was made or
+    ///             last updated (see ``hasChanged(_:)``).
+    public static func pendingUpdate(for instrument: Instrument) -> Instrument.PendingUpdate? {
+        instrument.origin?.catalogID.flatMap(entry).flatMap {
+            Instrument.PendingUpdate(of: instrument,
+                                     from: .catalog($0))
+        }
     }
 
     /// Returns the catalog entries whose name or short name contains the given text, ignoring

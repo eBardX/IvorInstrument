@@ -7,6 +7,9 @@ extension Instrument.Profile {
     /// The facts a profile holds, for saying which of them differ between two profiles (see
     /// ``Instrument/Profile/differingFields(from:)``).
     public enum Field {
+        /// How long a player needs to pick the instrument up.
+        case changeTime
+
         /// The clefs the instrument’s music is written in.
         case clefs
 
@@ -21,6 +24,9 @@ extension Instrument.Profile {
 
         /// Whether the instrument is a pedal harp.
         case isPedalHarp
+
+        /// The most notes one player can sound at once.
+        case maximumPolyphony
 
         /// The pedals and footswitches the instrument has.
         case pedals

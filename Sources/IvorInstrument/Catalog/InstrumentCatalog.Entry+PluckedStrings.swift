@@ -1,5 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
+internal import XestiTools
+
 extension InstrumentCatalog.Entry {
 
     // MARK: Public Type Properties
@@ -16,7 +18,8 @@ extension InstrumentCatalog.Entry {
                                     program: 25,
                                     transposition: "-P8",
                                     ranges: "E3...B5 | E3...A5 | E3...E5",
-                                    clefs: [.treble])
+                                    clefs: [.treble],
+                                    maximumPolyphony: 6)
 
     /// Harp (`harp`), sounding as General MIDI program 47 (Orchestral Harp) by default.
     public static let harp = Self(catalogID: "harp",
@@ -28,7 +31,8 @@ extension InstrumentCatalog.Entry {
                                   program: 47,
                                   ranges: "C♭1...G♯7",
                                   clefs: [.treble, .bass],
-                                  isPedalHarp: true)
+                                  isPedalHarp: true,
+                                  maximumPolyphony: 8)
 
     // MARK: Internal Type Properties
 

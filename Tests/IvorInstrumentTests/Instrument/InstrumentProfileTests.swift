@@ -22,6 +22,14 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func codingRoundTrip_withChangeTime() throws {
+        let profile = Instrument.Profile(changeTime: positiveSeconds(8))
+
+        #expect(try codingRoundTrip(profile) == profile)
+        #expect(profile.changeTime != nil)
+    }
+
+    @Test
     func codingRoundTrip_withClefs() throws {
         let profile = Instrument.Profile(family: .bowedString,
                                          clefs: [.bass, .tenor, .treble])
@@ -38,6 +46,14 @@ extension InstrumentProfileTests {
                                                                         wireRingTime: positiveSeconds(8),
                                                                         wireStringTop: .c3))
 
+        #expect(try codingRoundTrip(profile) == profile)
+    }
+
+    @Test
+    func codingRoundTrip_withMaximumPolyphony() throws {
+        let profile = Instrument.Profile(maximumPolyphony: 2)
+
+        #expect(try encodedJSON(profile) == #"{"maximumPolyphony":2}"#)
         #expect(try codingRoundTrip(profile) == profile)
     }
 
@@ -128,6 +144,8 @@ extension InstrumentProfileTests {
         #expect(profile.ranges == nil)
         #expect(!profile.isPedalHarp)
         #expect(profile.harpPedalRules == nil)
+        #expect(profile.maximumPolyphony == nil)
+        #expect(profile.changeTime == nil)
     }
 
     @Test
@@ -147,7 +165,9 @@ extension InstrumentProfileTests {
                                           clefs: [.treble, .bass],
                                           pedals: [.sustain],
                                           isPedalHarp: true,
-                                          harpPedalRules: HarpPedalRules(changeTime: positiveSeconds(4)))
+                                          harpPedalRules: HarpPedalRules(changeTime: positiveSeconds(4)),
+                                          maximumPolyphony: 8,
+                                          changeTime: positiveSeconds(8))
 
         var other = base
 
@@ -178,6 +198,16 @@ extension InstrumentProfileTests {
         other.clefs = [.bass, .treble]
 
         #expect(base.differingFields(from: other) == [.clefs])
+
+        other = base
+        other.maximumPolyphony = 6
+
+        #expect(base.differingFields(from: other) == [.maximumPolyphony])
+
+        other = base
+        other.changeTime = nil
+
+        #expect(base.differingFields(from: other) == [.changeTime])
 
         #expect(base.differingFields(from: Instrument.Profile()) == Set(Instrument.Profile.Field.allCases))
     }
@@ -231,10 +261,16 @@ extension InstrumentProfileTests {
     }
 
     @Test
+    func encode_withChangeTime() throws {
+        #expect(try encodedJSON(Instrument.Profile(changeTime: positiveSeconds(8))) == #"{"changeTime":8000000}"#)
+    }
+
+    @Test
     func encode_withHarpPedalRules() throws {
         let profile = Instrument.Profile(isPedalHarp: true,
                                          harpPedalRules: HarpPedalRules(wireStringTop: .c3))
-        let rules = #"{"changeTime":3000000,"gutRingTime":4000000,"samePedalTime":1000000,"wireRingTime":11000000,"wireStringTop":"C♮3"}"#
+        let times = #""changeTime":3000000,"highRingTime":1000000,"midLowRingTime":4000000,"midRingTime":2000000,"samePedalTime":1000000"#
+        let rules = "{" + times + #","wireRingTime":11000000,"wireStringTop":"C♮3"}"#
         let json = #"{"harpPedalRules":"# + rules + #","isPedalHarp":true}"#
 
         #expect(try encodedJSON(profile) == json)
@@ -303,6 +339,21 @@ extension InstrumentProfileTests {
         other.clefs = [.bass]
 
         #expect(other != base)
+
+        other = base
+        other.harpPedalRules = HarpPedalRules()
+
+        #expect(other != base)
+
+        other = base
+        other.maximumPolyphony = 1
+
+        #expect(other != base)
+
+        other = base
+        other.changeTime = positiveSeconds(8)
+
+        #expect(other != base)
     }
 
     @Test
@@ -318,6 +369,8 @@ extension InstrumentProfileTests {
         #expect(!Instrument.Profile(pedals: [.sustain]).isEmpty)
         #expect(Instrument.Profile(pedals: Set(Pedal.allCases)).isEmpty)
         #expect(!Instrument.Profile(isPedalHarp: true).isEmpty)
+        #expect(!Instrument.Profile(maximumPolyphony: 1).isEmpty)
+        #expect(!Instrument.Profile(changeTime: positiveSeconds(8)).isEmpty)
         #expect(!Instrument.Profile(harpPedalRules: HarpPedalRules()).isEmpty)
     }
 }
