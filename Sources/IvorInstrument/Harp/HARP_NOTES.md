@@ -351,9 +351,11 @@ not only as limits:
 - **pedal slides:** moving a pedal while its string rings, from a grinding one in the
   bass wires to an elegant one on a chord
 
-These are deliberate exceptions to the rule against changing while strings ring. **(Ivor)**
-They aren't modeled, so the checks warn about them. They'd need a marking of their own for
-the timing and ringing checks to skip.
+**(Ivor)** Only pedal slides are exceptions to the rule against changing while strings ring.
+They aren't modeled, so the checks warn about them. They'd need a marking of their own for the
+timing and ringing checks to skip. Enharmonic trills and pentatonic glissandi only need a setting
+that tunes two strings alike, and the checks accept one, since each string is judged by its own
+letter. Changing to that setting is checked like any other change.
 
 ## Chords: flat, cracked and rolled
 
